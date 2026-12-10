@@ -3,340 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manifold Fedimint Guardian setup guide | Fedi</title>
+<meta name="description" content="Step by step: run a Manifold Fedimint Guardian on Umbrel, Start9 or a mini PC, get approved with your Trusted badge, sell guardian seats to Federation Ambassadors, and withdraw what you earn.">
+<link rel="canonical" href="https://manifold.fedi.xyz/guardian-guide">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fedi">
+<meta property="og:url" content="https://manifold.fedi.xyz/guardian-guide">
+<meta property="og:title" content="Manifold Fedimint Guardian setup guide | Fedi">
+<meta property="og:description" content="Step by step: run a Manifold Fedimint Guardian on Umbrel, Start9 or a mini PC, get approved with your Trusted badge, sell guardian seats to Federation Ambassadors, and withdraw what you earn.">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/guide.css">
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#ffffff">
-<title>Manifold Fedimint Guardian setup guide</title>
-<meta name="description" content="Step by step: run a Manifold Fedimint Guardian on Umbrel or Start9, get authorized, sell guardian seats to Federation Ambassadors, and withdraw what you earn.">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,501,700,701,900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#0b1013; --body:#4c5257; --dim:#858585; --line:#e8e8ea; --wash:#f5f5f6;
-  --sky:#ebf5ff; --blue:#0088ff; --rose:#ffd9ec; --lav:#ddd0ff; --mint:#cff2dd;
-  --butter:#fff0cc; --green:#2c8a4a; --gold:#f7b500; --red:#c8382d;
-  --sans:'Satoshi',-apple-system,'Helvetica Neue',Arial,sans-serif;
-  --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,monospace;
-  --r-card:24px; --r-band:40px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;scroll-padding-top:84px;}
-html,body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-body{font-size:16.5px;line-height:1.6;font-weight:500;}
-img,svg,video{max-width:100%;display:block;}
-a{color:inherit;}
-code,kbd{font-family:var(--mono);font-size:.88em;background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#1d2226;overflow-wrap:anywhere;}
-pre{font-family:var(--mono);font-size:13.5px;line-height:1.55;background:#0f1418;color:#e6e9ec;border-radius:16px;padding:18px 20px;overflow-x:auto;margin:14px 0 4px;}
-pre code{background:none;border:0;padding:0;color:inherit;white-space:pre;}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
-
-/* ribbon + nav */
-.ribbon{background:var(--butter);color:#6d5312;font-size:12.5px;font-weight:500;text-align:center;padding:9px 16px;}
-.ribbon a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
-nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-.nav-in{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px;}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:#212121;font-size:17px;letter-spacing:-.02em;}
-.brand img{height:20px;display:block;}
-.brand .sep{color:#c9cbce;font-weight:500;}
-.nav-in .spacer{flex:1;}
-.nav-in a.lnk{font-size:13.5px;font-weight:600;color:var(--body);text-decoration:none;white-space:nowrap;}
-.nav-in .btn{white-space:nowrap;flex:none;}
-.nav-in a.lnk:hover{color:var(--ink);}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:15px;font-weight:500;text-decoration:none;border-radius:100px;padding:14px 26px;cursor:pointer;border:1px solid transparent;transition:transform .16s ease,box-shadow .16s ease;}
-.btn:active{transform:scale(.98);}
-.btn-ink{background:var(--ink);color:#fff;}
-.btn-ink:hover{box-shadow:0 8px 22px rgba(11,16,19,.24);transform:translateY(-1px);}
-.btn-ghost{background:#fff;color:var(--ink);border-color:#d8d9dc;}
-.btn-ghost:hover{border-color:var(--ink);}
-.btn-sm{padding:9px 18px;font-size:13.5px;}
-@media(max-width:1120px){.nav-in a.lnk{display:none;}}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 48px;}
-.aurora{position:absolute;inset:0;pointer-events:none;z-index:0;}
-.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.7;}
-.aurora .a1{width:560px;height:420px;background:var(--mint);top:-140px;left:-120px;}
-.aurora .a2{width:600px;height:460px;background:var(--lav);top:-160px;right:-140px;}
-.aurora .a3{width:460px;height:360px;background:var(--butter);bottom:-120px;left:36%;opacity:.55;}
-.aurora::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.7) 60%,#fff 100%);}
-.hero .wrap{position:relative;z-index:1;}
-.kicker{font-size:12px;font-weight:700;letter-spacing:2.1px;text-transform:uppercase;color:var(--blue);}
-.hero h1{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1.05;color:#212121;margin:14px 0 18px;max-width:900px;}
-.lede{font-size:clamp(16px,1.7vw,19px);color:#5d6267;max-width:720px;line-height:1.6;}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#3f454a;background:rgba(255,255,255,.7);border:1px solid rgba(11,16,19,.09);padding:8px 14px;border-radius:100px;}
-.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
-.chip .dot.gold{background:var(--gold);}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center;}
-
-/* platform switch */
-.osbar{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
-.osbar .lbl{font-size:13.5px;font-weight:700;color:#5d6166;}
-.seg{display:inline-flex;background:#fff;border:1px solid #d8d9dc;border-radius:100px;padding:4px;}
-.seg button{font-family:var(--sans);font-size:14px;font-weight:700;border:0;background:transparent;color:#5d6166;padding:9px 18px;border-radius:100px;cursor:pointer;transition:background .15s,color .15s;}
-.seg button.on{background:var(--ink);color:#fff;}
-.osbar .hint{font-size:13px;color:#7d8287;}
-html[data-os="startos"] .os-umbrel{display:none!important;}
-html[data-os="umbrel"] .os-startos,html[data-os="minipc"] .os-startos{display:none!important;}
-html:not([data-os="minipc"]) .os-minipc{display:none!important;}
-html:not([data-os="umbrel"]) .os-umbrel-only{display:none!important;}
-
-/* layout: sticky toc + content */
-.page{display:grid;grid-template-columns:210px minmax(0,1fr);min-width:0;gap:56px;align-items:start;padding-top:24px;}
-.toc{position:sticky;top:84px;font-size:13.5px;min-width:0;}
-main{min-width:0;}
-.toc .t{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#9a9ea3;margin-bottom:12px;}
-.toc a{display:block;color:#5d6166;text-decoration:none;padding:6px 0 6px 14px;border-left:2px solid var(--line);font-weight:600;transition:color .15s,border-color .15s;}
-.toc a:hover{color:var(--ink);}
-.toc a.on{color:var(--ink);border-color:var(--ink);}
-.toc .num{display:inline-block;width:22px;color:#a2a5a9;font-family:var(--mono);font-size:11.5px;}
-@media(max-width:1040px){.page{grid-template-columns:minmax(0,1fr);gap:0;}.toc{position:static;display:flex;gap:6px;overflow-x:auto;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:8px;}.toc .t{display:none;}.toc a{border-left:0;border:1px solid var(--line);border-radius:100px;padding:7px 13px;white-space:nowrap;font-size:12.5px;}.toc a.on{background:var(--ink);color:#fff;border-color:var(--ink);}.toc .num{display:none;}}
-
-/* sections */
-section.blk{padding:64px 0 24px;}
-section.blk + section.blk{border-top:1px solid var(--line);}
-.sec-head{max-width:720px;margin-bottom:34px;}
-h2{font-size:clamp(27px,3.4vw,38px);font-weight:700;letter-spacing:-.04em;line-height:1.12;color:#212121;margin-top:10px;}
-h3{font-size:18.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink);}
-.sec-sub{margin-top:14px;font-size:16.5px;color:var(--body);line-height:1.65;}
-.stepnum{font-family:var(--mono);font-size:12px;color:#a2a5a9;letter-spacing:.5px;}
-p.note{font-size:14px;color:#6a6f74;}
-
-/* how it works strip */
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;}
-.flow .f{background:var(--wash);border-radius:20px;padding:22px 20px 24px;position:relative;}
-.flow .f .n{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;margin-bottom:14px;}
-.flow .f h3{font-size:16px;margin-bottom:6px;}
-.flow .f p{font-size:14px;color:var(--body);line-height:1.55;}
-@media(max-width:900px){.flow{grid-template-columns:1fr 1fr;}}
-@media(max-width:560px){.flow{grid-template-columns:1fr;}}
-
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0;}
-.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 24px 22px;box-shadow:0 1px 2px rgba(11,16,19,.04),0 18px 44px -34px rgba(11,16,19,.35);}
-.card h3{font-size:16.5px;margin-bottom:8px;}
-.card p,.card li{font-size:14.5px;color:var(--body);line-height:1.58;}
-.card ul{padding-left:18px;margin-top:6px;}
-.card .ic{display:flex;align-items:center;margin-bottom:14px;color:var(--ink);}
-.card .ic svg{width:26px;height:26px;stroke-width:1.75;}
-@media(max-width:900px){.cards,.cards.two{grid-template-columns:minmax(0,1fr);}}
-
-/* ram table */
-table{width:100%;border-collapse:collapse;font-size:14.5px;}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
-th{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#7d8287;}
-td b{font-weight:700;color:var(--ink);}
-.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin-top:18px;}
-.tblwrap table{min-width:0;}
-.tblwrap th,.tblwrap td{padding:12px 16px;}
-.tblwrap tr:last-child td{border-bottom:0;}
-.ramtbl th{font-size:10.5px;letter-spacing:1px;padding:9px 12px;}
-.ramtbl td{padding:9px 12px;font-size:14px;}
-.ramtbl td:first-child{white-space:nowrap;}
-
-/* numbered steps */
-.steps{list-style:none;counter-reset:st;margin-top:8px;}
-.steps li{position:relative;padding:0 0 30px 62px;counter-increment:st;}
-.steps li::before{content:counter(st);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--ink);}
-.steps li::after{content:'';position:absolute;left:19.5px;top:42px;bottom:6px;width:1px;background:#dcdde0;}
-.steps li:last-child::after{display:none;}
-.steps h3{font-size:18px;margin-bottom:6px;}
-.steps p{font-size:15px;color:var(--body);max-width:640px;}
-.steps p + p{margin-top:8px;}
-.steps .fine{font-size:13px;color:#8b9095;margin-top:8px;max-width:640px;}
-.steps .path{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px;font-size:13.5px;}
-.steps .path span{background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-weight:600;color:#2b3136;}
-.steps .path i{color:#a2a5a9;font-style:normal;}
-
-/* callouts */
-.call{border-radius:18px;padding:16px 20px;font-size:14.5px;line-height:1.58;margin:16px 0;display:flex;gap:12px;align-items:flex-start;}
-.call b{font-weight:700;}
-.call.info{background:var(--sky);color:#0b4f8a;}
-.call.warn{background:var(--butter);color:#6d5312;}
-.call.stop{background:#fde7e5;color:#8a2a22;}
-.call.ok{background:var(--mint);color:#1e6b38;}
-.call svg{width:18px;height:18px;flex:none;margin-top:3px;}
-
-/* screenshots */
-.shot{margin:22px 0 6px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#f7f7f8;box-shadow:0 24px 60px -40px rgba(11,16,19,.4);}
-.shot img{width:100%;height:auto;display:block;}
-.shot-cap{font-size:13px;color:#7d8287;margin:10px 4px 0;}
-.shot-cap b{color:var(--ink);}
-.shots2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}
-@media(max-width:820px){.shots2{grid-template-columns:minmax(0,1fr);}}
-
-/* checklist */
-.check{list-style:none;margin-top:10px;}
-.check li{position:relative;padding:12px 0 12px 38px;border-bottom:1px solid var(--line);font-size:15px;color:var(--body);}
-.check li::before{content:'';position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;border:1.5px solid #c9cbce;}
-.check li::after{content:'';position:absolute;left:8px;top:17px;width:6px;height:11px;border:solid #c9cbce;border-width:0 2px 2px 0;transform:rotate(45deg);}
-.check li b{color:var(--ink);}
-
-/* dark band */
-.band{background:var(--ink);color:#fff;border-radius:var(--r-band);padding:56px 56px 52px;margin:10px 0 20px;position:relative;overflow:hidden;}
-.band .glow{position:absolute;width:640px;height:480px;border-radius:50%;background:radial-gradient(closest-side,rgba(44,138,74,.32),transparent 70%);top:-200px;right:-160px;pointer-events:none;}
-.band .kicker{color:#7fd89b;}
-.band h2{color:#fff;}
-.band .sec-sub{color:#b6bbc0;}
-.band .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;position:relative;}
-.band .g{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 22px 20px;}
-.band .g .num{font-family:var(--mono);font-size:22px;font-weight:600;color:#7fd89b;display:block;margin-bottom:8px;}
-.band .g h3{color:#fff;font-size:16px;margin-bottom:6px;}
-.band .g p{font-size:14px;color:#a9aeb4;line-height:1.55;}
-@media(max-width:900px){.band{padding:40px 28px;}.band .grid{grid-template-columns:1fr;}}
-
-/* troubleshooting */
-.trouble .r{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
-.trouble .r b{color:var(--ink);font-weight:700;}
-.trouble .r span{color:var(--body);}
-.trouble .h{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#7d8287;border-bottom:1px solid var(--line);padding-bottom:10px;}
-@media(max-width:820px){.trouble .r{grid-template-columns:minmax(0,1fr);gap:4px;}.trouble .h{display:none;}}
-
-/* faq */
-.faq details{border-bottom:1px solid var(--line);}
-.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;font-size:16.5px;font-weight:700;letter-spacing:-.01em;}
-.faq summary::-webkit-details-marker{display:none;}
-.faq summary::after{content:'+';font-weight:500;color:#9a9ea3;font-size:22px;line-height:1;}
-.faq details[open] summary::after{content:'−';}
-.faq .a{padding:0 4px 22px;font-size:15px;color:var(--body);max-width:680px;}
-
-/* sources */
-.rowlist{margin-top:18px;border:1px solid var(--line);border-radius:20px;overflow:hidden;}
-.rowlist .r{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:14px 22px;align-items:start;font-size:14px;}
-.rowlist .r + .r{border-top:1px solid var(--line);}
-.rowlist .r b{font-weight:700;color:var(--ink);}
-.rowlist .r a{color:var(--body);word-break:break-all;}
-@media(max-width:700px){.rowlist .r{grid-template-columns:minmax(0,1fr);gap:4px;}}
-
-footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 60px;font-size:12.5px;color:#9aa0a6;}
-footer .foot-in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;}
-footer a{color:#6a6f74;}
-
-.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;}
-.rv.in{opacity:1;transform:none;}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none;}}
-
-/* shared:css:start */
-/* ── Nav (matched to the fedi.xyz Framer header) ─── */
-/* the bar scrolls away like fedi.xyz, so anchors need only a small offset */
-html{scroll-padding-top:24px;}
-nav{position:relative;top:auto;z-index:50;background:#fff;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;}
-.nav-in{max-width:1400px;margin:0 auto;min-height:88px;padding:0 40px;display:flex;align-items:center;gap:32px;}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:18px;line-height:1;letter-spacing:-.02em;color:#0b1013;}
-.brand .logo{height:24px;width:auto;flex:none;display:block;}
-.brand .sep{color:#c9cbce;font-weight:500;}
-.brand .prod{font-weight:700;}
-.nav-links{display:flex;align-items:center;gap:32px;margin-left:auto;}
-.nav-links>a{display:inline-flex;align-items:center;line-height:1;}
-.nav-links a{font-size:18px;font-weight:700;color:#0b1013;text-decoration:none;transition:opacity .15s;}
-.nav-links a:hover{opacity:.62;}
-.nav-cta{margin-left:8px;}
-.nav-item{position:relative;display:flex;align-items:center;line-height:1;}
-.nav-trigger{display:inline-flex;align-items:center;gap:4px;font-family:var(--sans);font-size:18px;font-weight:700;line-height:1;color:#0b1013;background:none;border:0;cursor:pointer;padding:0;transition:opacity .15s;}
-.nav-trigger:hover,.nav-item.open .nav-trigger{opacity:.62;}
-.nav-trigger .caret{width:20px;height:20px;flex:none;fill:currentColor;transform:rotate(90deg);transition:transform .18s;}
-.nav-item.open .nav-trigger .caret{transform:rotate(-90deg);}
-.nav-menu{position:absolute;top:calc(100% + 14px);left:-18px;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(11,16,19,.13);padding:14px;display:none;flex-direction:column;gap:2px;}
-.nav-item.open .nav-menu{display:flex;}
-/* menu text matches the bar: Satoshi Bold 18px / 1em, rgb(11,16,19) */
-.nav-menu a{font-family:var(--sans);font-size:18px;font-weight:700;line-height:1;color:#0b1013;text-decoration:none;padding:13px 14px;border-radius:12px;white-space:nowrap;transition:opacity .15s,background .15s;}
-.nav-menu a:hover{opacity:.62;background:var(--wash);}
-/* hamburger + mobile panel */
-.nav-burger{display:none;margin-left:auto;width:40px;height:40px;flex:none;align-items:center;justify-content:center;background:none;border:1px solid var(--line);border-radius:12px;cursor:pointer;padding:0;}
-.nav-burger span{display:block;position:relative;width:17px;height:1.8px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .15s;}
-.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0;width:17px;height:1.8px;border-radius:2px;background:var(--ink);transition:transform .2s;}
-.nav-burger span::before{top:-5.5px;}
-.nav-burger span::after{top:5.5px;}
-.nav-burger:hover{transform:none;box-shadow:none;}
-nav.open .nav-burger span{background:transparent;}
-nav.open .nav-burger span::before{transform:translateY(5.5px) rotate(45deg);}
-nav.open .nav-burger span::after{transform:translateY(-5.5px) rotate(-45deg);}
-.nav-in .nav-cta-mobile{display:none;}
-@media(max-width:1000px){
-  .nav-burger{display:inline-flex;}
-  .nav-in .nav-cta{display:none;}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;margin-left:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(11,16,19,.1);max-height:calc(100vh - 88px);overflow-y:auto;}
-  nav.open .nav-links{display:flex;}
-  .nav-item{display:block;border-bottom:1px solid var(--line);}
-  .nav-trigger{width:100%;justify-content:space-between;padding:16px 2px;font-size:18px;}
-  .nav-menu{position:static;display:none;min-width:0;border:0;border-radius:0;box-shadow:none;padding:0 0 10px 2px;}
-  .nav-item.open .nav-menu{display:flex;}
-  .nav-menu a{font-size:18px;font-weight:700;color:#0b1013;padding:13px 10px;white-space:normal;}
-  .nav-links>a{padding:16px 2px;font-size:18px;border-bottom:1px solid var(--line);}
-  .nav-in .nav-cta-mobile{display:inline-flex;margin-top:18px;width:100%;}
-}
-
-/* ── Footer ───────────────────────────────────── */
-footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
-.foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;font-size:13.5px;color:#7d8287;}
-.foot-in .brand{font-size:15px;}
-.foot-links{display:flex;flex-wrap:wrap;gap:20px;}
-.foot-links a{text-decoration:none;color:#565b60;font-weight:500;}
-.foot-links a:hover{color:var(--ink);}
-.foot-note{flex-basis:100%;font-size:12.5px;color:#9a9ea3;margin-top:6px;}
-/* shared:css:end */
-</style>
 </head>
 <body>
-<!-- shared:header:start -->
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Home">
-      <img class="logo" src="fedi-logo.svg" alt="Fedi">
-    </a>
-    <div class="nav-links" id="nav-links">
-      <div class="nav-item">
-        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">Fedi For<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.29 15.46l3.88-3.88L9.29 7.7a.9959.9959 0 0 1 0-1.41c.39-.39 1.02-.39 1.41 0l4.59 4.59c.39.39.39 1.02 0 1.41l-4.59 4.59c-.39.39-1.02.39-1.41 0-.38-.39-.39-1.03 0-1.42z"/></svg></button>
-        <div class="nav-menu">
-          <a href="https://fedi.xyz/fedi-for-you">You</a>
-          <a href="https://fedi.xyz/fedi-for-communities">Communities</a>
-          <a href="https://fedi.xyz/fedi-for-orgs">Organisations</a>
-          <a href="https://fedi.xyz/fedi-for-builders">Builders</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">Get Involved<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.29 15.46l3.88-3.88L9.29 7.7a.9959.9959 0 0 1 0-1.41c.39-.39 1.02-.39 1.41 0l4.59 4.59c.39.39.39 1.02 0 1.41l-4.59 4.59c-.39.39-1.02.39-1.41 0-.38-.39-.39-1.03 0-1.42z"/></svg></button>
-        <div class="nav-menu">
-          <a href="https://fedi.xyz/get-the-app">Get the App</a>
-          <a href="https://fedi.xyz/create-a-community">Create a Community Space</a>
-          <a href="https://fedi.xyz/create-a-federation">Create a Federation</a>
-          <a href="https://fedi.xyz/explore-mini-apps">Explore Mini Apps</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">Learn<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.29 15.46l3.88-3.88L9.29 7.7a.9959.9959 0 0 1 0-1.41c.39-.39 1.02-.39 1.41 0l4.59 4.59c.39.39.39 1.02 0 1.41l-4.59 4.59c-.39.39-1.02.39-1.41 0-.38-.39-.39-1.03 0-1.42z"/></svg></button>
-        <div class="nav-menu">
-          <a href="https://fedi.xyz/blog">Blog</a>
-        </div>
-      </div>
-      <div class="nav-item">
-        <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">About<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.29 15.46l3.88-3.88L9.29 7.7a.9959.9959 0 0 1 0-1.41c.39-.39 1.02-.39 1.41 0l4.59 4.59c.39.39.39 1.02 0 1.41l-4.59 4.59c-.39.39-1.02.39-1.41 0-.38-.39-.39-1.03 0-1.42z"/></svg></button>
-        <div class="nav-menu">
-          <a href="https://fedi.xyz/company">Company</a>
-          <a href="https://fedi.xyz/ecosystem">Ecosystem</a>
-          <a href="https://fedi.xyz/media">Media</a>
-          <a href="https://support.fedi.xyz" target="_blank" rel="noopener">Support</a>
-          <a href="https://bitcoinerjobs.com/company/fedi" target="_blank" rel="noopener">Jobs</a>
-        </div>
-      </div>
-      <a href="https://fedi.xyz/contact">Contact</a>
-      <a class="btn btn-ink btn-sm nav-cta-mobile" href="https://fedi.xyz/get-the-app">Download Fedi</a>
-    </div>
-    <button type="button" class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>
-    <a class="btn btn-ink btn-sm nav-cta" href="https://fedi.xyz/get-the-app">Download Fedi</a>
-  </div>
+<header class="nav"><div class="wrap nav-in">
+<a class="logo" href="https://www.fedi.xyz/" aria-label="Fedi home"><img src="/images/fedi-logo.webp" width="1496" height="358" alt="Fedi"></a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" aria-controls="menu">
+<nav id="menu" aria-label="Main">
+<ul class="menu">
+<li class="dd"><a class="ni" href="https://www.fedi.xyz/get-the-app">The App<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul>
+<li><a href="https://www.fedi.xyz/get-the-app">Get the App</a></li>
+<li><a href="https://www.fedi.xyz/explore-mini-apps">Mini Apps</a></li>
+<li><a href="https://support.fedi.xyz/">Help Center</a></li>
+</ul>
+</li>
+<li class="dd"><a class="ni" href="https://www.fedi.xyz/fedi-for-communities" aria-current="true">Communities<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul>
+<li><a href="https://www.fedi.xyz/fedi-for-communities">Fedi for Communities</a></li>
+<li><a href="https://www.fedi.xyz/create-a-community">Create a Community</a></li>
+<li><a href="https://www.fedi.xyz/create-a-federation">Create a Federation</a></li>
+<li><a href="https://manifold.fedi.xyz/" aria-current="page">Manifold</a></li>
+<li><a href="https://www.fedi.xyz/fedi-for-orgs">For Organisations</a></li>
+</ul>
+</li>
+<li class="dd"><a class="ni" href="https://www.fedi.xyz/stories">Stories<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul>
+<li><a href="https://www.fedi.xyz/stories">All stories</a></li>
+<li><a href="https://www.fedi.xyz/stories/africa">Africa</a></li>
+<li><a href="https://www.fedi.xyz/stories/asia">Asia</a></li>
+<li><a href="https://www.fedi.xyz/stories/latin-america">Latin America</a></li>
+<li><a href="https://www.fedi.xyz/stories/north-america">North America</a></li>
+</ul>
+</li>
+<li class="dd"><a class="ni" href="https://www.fedi.xyz/fedi-for-builders">Developers<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul>
+<li><a href="https://www.fedi.xyz/fedi-for-builders">Developer hub</a></li>
+<li><a href="https://sdk.fedimint.org/">Fedimint SDK</a></li>
+<li><a href="https://fedibtc.github.io/fedi-docs/">Developer Docs</a></li>
+<li><a href="https://github.com/fedixyz/fedi">Source code</a></li>
+</ul>
+</li>
+<li class="dd"><a class="ni" href="https://www.fedi.xyz/blog">Learn<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul>
+<li><a href="https://www.fedi.xyz/blog">Blog</a></li>
+<li><a href="https://www.fedi.xyz/glossary">Glossary</a></li>
+<li><a href="https://support.fedi.xyz/">Help Center</a></li>
+</ul>
+</li>
+<li class="dd"><a class="ni" href="https://www.fedi.xyz/company">About<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m5 6.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul>
+<li><a href="https://www.fedi.xyz/company">Company</a></li>
+<li><a href="https://www.fedi.xyz/ecosystem">Ecosystem</a></li>
+<li><a href="https://www.fedi.xyz/newsroom">Newsroom</a></li>
+<li><a href="https://bitcoinerjobs.com/company/fedi">Jobs</a></li>
+<li><a href="https://www.fedi.xyz/contact">Contact</a></li>
+</ul>
+</li>
+</ul>
 </nav>
-<!-- shared:header:end -->
-
-<header class="hero">
+<a class="nav-cta" href="https://www.fedi.xyz/get-the-app">Download Fedi</a>
+<label class="menu-btn" for="nav-toggle" aria-hidden="true"><span class="i-open"></span><svg class="i-close" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+</div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="https://www.fedi.xyz/">Home</a></li><li><a href="https://www.fedi.xyz/fedi-for-communities">Communities</a></li><li><a href="/">Manifold</a></li><li aria-current="page">Guardian guide</li></ol></nav>
+<main>
+<div class="guide">
+<div class="g-hero">
   <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-  <div class="wrap">
-    <div class="kicker">Guardian setup guide &#183; Manifold Fedimint Guardian</div>
+  <div class="g-wrap">
+    <div class="g-kicker">Guardian setup guide &#183; Manifold Fedimint Guardian</div>
     <h1>Run a Manifold Fedimint Guardian and earn sats hosting seats</h1>
     <div class="osbar">
       <span class="lbl">Show steps for</span>
@@ -347,11 +98,11 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
       </div>
     </div>
   </div>
-</header>
+</div>
 
 
-<div class="wrap page">
-<aside class="toc" aria-label="On this page">
+<div class="g-wrap page">
+<aside class="g-toc" aria-label="On this page">
   <div class="t">On this page</div>
   <a href="#how"><span class="num">00</span>How it works</a>
   <a href="#requirements"><span class="num">01</span>Requirements</a>
@@ -368,71 +119,72 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
   <a href="#sources"><span class="num">12</span>Sources</a>
 </aside>
 
-<main>
+<div class="g-main">
 
 <!-- 00 HOW -->
 <section class="blk" id="how">
-  <div class="sec-head">
-    <div class="kicker">00 &#183; How it works</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">00 &#183; How it works</div>
     <h2>Four things happen, in this order</h2>
     <p class="sec-sub">Manifold Fedimint Guardian is the guardian software behind Manifold. It runs one Fedimint guardian process per seat you sell, validates against a Bitcoin Core node on the same box (on StartOS, Bitcoin Knots works as well), and handles the selling for you. It is not a Lightning wallet, and it does not replace the Bitcoin node: it needs one.</p>
   </div>
-  <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>Step zero: get your Fedi verification.</b> Ambassadors only see guardian hosts that a Fedi verification holder at Trusted level or higher has authorized, and that holder is you: during setup you sign the authorization with your own credential. Get verified before you buy hardware or start the node; the <a href="#faq">FAQ</a> says where to ask.</div></div>
+  <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>Step zero: get your Trusted badge.</b> Ambassadors only see guardian hosts approved with a Trusted badge in PeerBadge, the verification protocol Fedi uses, and that badge is yours: during setup you approve the host from your own phone. Fedi gives you one in a 10-minute call: ask your Fedi contact or Fedi Support, and if your badge says &#8220;Basic&#8221;, ask them to upgrade it to &#8220;Trusted&#8221;. Get verified before you buy hardware or start the node; the <a href="#faq">FAQ</a> says where to ask.</div></div>
   <div class="flow rv">
-    <div class="f"><div class="n">1</div><h3>Prepare the box, start the node</h3><p><span class="os-minipc">umbrelOS on a mini PC with a 500 GB SSD, then Bitcoin Core.</span><span class="os-umbrel-only">Your Umbrel, then its Bitcoin Node app.</span><span class="os-startos">Your Start9 server on the latest StartOS 0.4 stable, then Bitcoin Core.</span> Its sync takes days, so it goes first and runs in the background.</p></div>
+    <div class="f"><div class="n">1</div><h3>Prepare the box, start the node</h3><p><span class="os-minipc">umbrelOS on a mini PC with a 1 TB SSD, then Bitcoin Core.</span><span class="os-umbrel-only">Your Umbrel, then its Bitcoin Node app.</span><span class="os-startos">Your Start9 server on StartOS 0.4.2 or later, then Bitcoin Core.</span> Its sync takes days, so it goes first and runs in the background.</p></div>
     <div class="f"><div class="n">2</div><h3>Install and set up the guardian</h3><p>The guardian app installs from a store and holds a handful of guardian seats. Setup is a five screen wizard in your browser.</p></div>
-    <div class="f"><div class="n">3</div><h3>Get advertised, sell seats</h3><p>Once your host is approved with your Fedi verification and you have set a price, your open seats are announced on Nostr. An Ambassador in the Fedi app picks a set, pays once, and your box starts one guardian per seat sold.</p></div>
-    <div class="f"><div class="n">4</div><h3>Earn and withdraw</h3><p>You receive the seat price up front and a share of that federation's transaction fees for as long as it runs. Both leave to a Lightning address from the Payouts page.</p></div>
+    <div class="f"><div class="n">3</div><h3>Get advertised, sell seats</h3><p>Once your host is approved with your Trusted badge and you have set a price, your open seats are announced on Nostr. An Ambassador in the Fedi app picks a set, pays once, and your box starts one guardian per seat sold.</p></div>
+    <div class="f"><div class="n">4</div><h3>Earn and withdraw</h3><p>You receive the seat price up front and a share of that federation's transaction fees for as long as it runs. You withdraw both from the Payouts page, to a Lightning address or as ecash.</p></div>
   </div>
   <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>Words used on this page.</b> A <b>seat</b> is one guardian slot you offer. A <b>Federation Ambassador</b> is the person creating a federation in the Fedi app (the code and the API still call them the initiator). The <b>dashboard</b> is the guardian software's own web page, served by your box. <b>The node</b> is the Bitcoin Core you run on the same box; the guardian validates against it.</div></div>
 </section>
 
 <!-- 01 REQUIREMENTS -->
 <section class="blk" id="requirements">
-  <div class="sec-head">
-    <div class="kicker">01 &#183; Requirements</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">01 &#183; Requirements</div>
     <h2>What you need before you start</h2>
     <p class="sec-sub">A guardian is a small, always on server: a Start9 or Umbrel, or a mini PC you set up yourself, with a Bitcoin node on it, and patience for one long sync. It still needs no public address, no domain and no certificate, because the whole protocol was designed to run from a home connection.</p>
   </div>
-  <div class="cards rv">
-    <div class="card">
+  <div class="g-cards rv">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-      <h3><span class="os-minipc">A mini PC with a 500 GB SSD</span><span class="os-umbrel-only">An Umbrel with a 500 GB SSD</span><span class="os-startos">A Start9 server on the latest StartOS 0.4 stable</span></h3>
-      <p class="os-minipc">Any 64 bit Intel or AMD PC; a refurbished corporate mini is the sweet spot. Aim for a <b>quad core</b>, <b>16 GB of RAM</b> and a <b>500 GB SSD as the system disk</b>, because the chain and your seats live on it. New box? <a href="#box" data-switch="minipc">Prepare the mini PC</a> walks through the one time install; umbrelOS is x86 only.</p>
-      <p class="os-umbrel-only">An Umbrel Home comes with 16 GB of RAM and a 1, 2 or 4 TB SSD: with a pruned node any of them is enough, the 1 TB model included. Running umbrelOS on your own x86 box? Aim for a <b>quad core</b>, <b>16 GB of RAM</b> and a <b>500 GB SSD as the system disk</b>; <a href="#box" data-switch="minipc">Prepare the mini PC</a> covers the install.</p>
-      <p class="os-startos">A Start9 server comes with StartOS installed and at least a 2 TB drive, so there is nothing to build. Before you start, update it to the <b>latest StartOS 0.4 stable</b> release (System &#8250; Software Update): the package will not install on 0.4 beta builds. Running StartOS on your own x86 or ARM box? Aim for a <b>quad core</b>, <b>16 GB of RAM</b> and a <b>500 GB SSD as the system disk</b>, because the chain and your seats live on it.</p>
+      <h3><span class="os-minipc">A mini PC with a 1 TB SSD</span><span class="os-umbrel-only">An Umbrel with a 1 TB SSD</span><span class="os-startos">A Start9 server on StartOS 0.4.2 or later</span></h3>
+      <p class="os-minipc">Any 64 bit Intel or AMD PC; a refurbished corporate mini is the sweet spot. Aim for a <b>quad core</b>, <b>16 GB of RAM</b> and a <b>1 TB SSD as the system disk</b>, because the chain and your seats live on it. New box? <a href="#box" data-switch="minipc">Prepare the mini PC</a> walks through the one time install.</p>
+      <p class="os-umbrel-only">An Umbrel Home comes with 16 GB of RAM and a 1, 2 or 4 TB SSD: with a pruned node any of them is enough, the 1 TB model included. Running umbrelOS on your own x86 box? Aim for a <b>quad core</b>, <b>16 GB of RAM</b> and a <b>1 TB SSD as the system disk</b>; <a href="#box" data-switch="minipc">Prepare the mini PC</a> covers the install.</p>
+      <p class="os-startos">A Start9 server comes with StartOS installed and at least a 2 TB drive, so there is nothing to build. Before you start, update it to <b>StartOS 0.4.2 or later</b> (System &#8250; Software Update): the package does not install on older releases. Running StartOS on your own x86 or ARM box? Aim for a <b>quad core</b>, <b>16 GB of RAM</b> and a <b>1 TB SSD</b>, because the chain and your seats live on it.</p>
       <ul><li>Wired ethernet to your router. Wi‑Fi will not get you through setup or the sync.</li><li>A laptop or phone on the same network with a browser.</li></ul>
     </div>
-    <div class="card">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4zM8 7v10M16 7v10"/></svg></div>
-      <h3>RAM decides how many seats you can sell</h3>
-      <p>Each seat is a separate guardian process, and Bitcoin Core on the same box takes 2 to 3 GB for itself. The dashboard recommends one seat per 1.5 GB of RAM that is free when it starts, capped at 8. You can override the number, but the recommendation is a safe default.</p>
+      <h3>The box decides how many seats you can sell</h3>
+      <p>Each seat is a separate guardian process. The guardian works out how many seats the box can carry and sells up to the lowest of these limits, so you never set a seat count during setup:</p>
       <div class="tblwrap ramtbl" style="margin-top:14px;"><table>
-        <tr><th>Box RAM</th><th>Seats, node running</th></tr>
-        <tr><td>8 GB</td><td><b>2 to 3</b></td></tr>
-        <tr><td>16 GB</td><td><b>8</b>, the cap</td></tr>
-        <tr><td>32 GB</td><td><b>8</b>, the cap, with room to spare</td></tr>
+        <tr><th>Limit</th><th>One seat per</th></tr>
+        <tr><td>Memory</td><td><b>1 GB</b> of free RAM</td></tr>
+        <tr><td>Disk</td><td><b>80 GB</b> of the disk the guardian lives on (160 GB on btrfs)</td></tr>
+        <tr><td>Monthly data</td><td><b>65 GB</b>, if your internet plan has a cap</td></tr>
+        <tr><td>Per guardian</td><td><b>12</b> seats at most</td></tr>
       </table></div>
-      <p class="note" style="margin-top:10px;">16 GB is the comfortable minimum for a guardian that also runs its own node.</p>
+      <p class="note" style="margin-top:10px;">The box&#8217;s processor counts too. A new guardian starts with 3 seats and unlocks 3 more each week, so Fedi can see how seats grow before a box carries many. Fedi can tune these figures for every guardian without an update. The dashboard shows which limit applies under <b>Seat capacity</b> on the Seat price page, where you can also set a lower maximum of your own.</p>
     </div>
-    <div class="card">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
       <h3>A Bitcoin Core node on the same box, no public IP</h3>
       <p>The guardian validates against your own Bitcoin Core, <b>pruned or full</b><span class="os-startos"> (Bitcoin Knots works as well)</span>. <a href="#bitcoin">Bitcoin node</a> installs it; its sync takes days, which is why it comes before the guardian in this guide. Everything on the network side is outbound or hole punched: nothing to forward, no certificate to buy.</p>
       <ul class="os-startos"><li>Optional: forwarding <b>UDP 31000 to 31031</b> on your router improves direct connections between guardians. Without it, traffic falls back to public relays and still works.</li></ul>
     </div>
-    <div class="card">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-      <h3>A Lightning address for payouts</h3>
-      <p>Everything you earn leaves to one Lightning address or LNURL-pay link that you save once. A bolt11 invoice is not accepted because it is single use.</p>
+      <h3>A Lightning address, or the Fedi app, for payouts</h3>
+      <p>You withdraw what you earn to a Lightning address or LNURL-pay link that you save once, or as ecash that you scan into the Fedi app. A bolt11 invoice is not accepted because it is single use.</p>
       
     </div>
-    <div class="card">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3>Fedi verification, before anything else</h3>
-      <p>Ambassadors only see guardian hosts whose key carries an authorization from a Fedi verification holder at Trusted level or higher, and that holder is you. The dashboard shows your Manifold Fedimint Guardian ID as a QR code; you scan it with the Holder app that carries your credential, and the app publishes the authorization. <b>Get verified before you start</b>, ahead of hardware and the node; the <a href="#faq">FAQ</a> lists where to ask.</p>
+      <h3>A Trusted badge, before anything else</h3>
+      <p>Ambassadors only see guardian hosts approved with a Trusted badge in PeerBadge, the verification protocol Fedi uses, and the badge holder is you. The dashboard shows a code; you scan it in PeerBadge on your phone, and PeerBadge publishes the approval. <b>Get verified before you start</b>, ahead of hardware and the node; the <a href="#faq">FAQ</a> lists where to ask.</p>
     </div>
-    <div class="card">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16V8m6 8V4m6 12v-6"/></svg></div>
       <h3>Pen, paper, and patience</h3>
       <p>The wizard shows a 12 word recovery phrase exactly once. Write it on paper before you continue: it is the entire identity of this host and its only backup. Plan about an hour hands on, the node sync running for days in the background, and however long verification takes to arrive.</p>
@@ -442,20 +194,20 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
 
 <!-- 02 PREPARE THE MINI PC -->
 <section class="blk os-minipc" id="box">
-  <div class="sec-head">
-    <div class="kicker">02 &#183; Prepare the mini PC</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">02 &#183; Prepare the mini PC</div>
     <h2>From a box in a drawer to umbrelOS on your network</h2>
-    <p class="sec-sub">Twenty minutes with a screen, once. This is the part most guides skip: nobody mentions that a monitor and a keyboard are needed, once. Written for <b>umbrelOS 1.7.4</b>, the current stable release.</p>
+    <p class="sec-sub">Twenty minutes with a screen, once. This is the part most guides skip: nobody mentions that a monitor and a keyboard are needed, once. Written for <b>umbrelOS 2.0.1</b>, the current stable release; the steps were first walked on 1.7.4.</p>
   </div>
 
-  <div class="cards rv">
-    <div class="card">
+  <div class="g-cards rv">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h.01M11 12h6"/></svg></div>
       <h3>The box</h3>
-      <p>Any 64 bit Intel or AMD mini PC. Refurbished office minis are cheap and quiet: Lenovo ThinkCentre Tiny (M720q, M920q), HP EliteDesk 800 Mini, Dell OptiPlex Micro, Intel NUC. <b>16 GB of RAM</b> runs the node and the full 8 seats; 8 GB leaves room for 2 or 3.</p>
-      <p class="note" style="margin-top:8px;">Fit a <b>500 GB SSD</b> or larger before you install, and install umbrelOS onto it. On umbrelOS 1.x every app, the Bitcoin node included, keeps its data on the disk umbrelOS lives on, so the big disk has to be the system disk. Most office minis take a 2.5 inch SATA or M.2 drive; the Tiny takes both.</p>
+      <p>Any 64 bit Intel or AMD mini PC. Refurbished office minis are cheap and quiet: Lenovo ThinkCentre Tiny (M720q, M920q), HP EliteDesk 800 Mini, Dell OptiPlex Micro, Intel NUC. <b>16 GB of RAM</b> runs the node and about 10 seats; 8 GB leaves room for about 3.</p>
+      <p class="note" style="margin-top:8px;">Fit a <b>1 TB SSD</b> before you install, and install umbrelOS onto it, so the Bitcoin node and the guardian keep their data on it. A 500 GB SSD works for about 6 seats. Most office minis take a 2.5 inch SATA or M.2 drive; the Tiny takes both.</p>
     </div>
-    <div class="card mint">
+    <div class="g-card mint">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
       <h3>Needed once, for the install</h3>
       <ul style="margin-top:4px;">
@@ -466,26 +218,26 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
         <li>A second computer to download and flash from. Mac users: check you have a USB A port or an adapter for the stick.</li>
       </ul>
     </div>
-    <div class="card butter">
+    <div class="g-card butter">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg></div>
       <h3>Not this</h3>
       <ul style="margin-top:4px;">
         <li>Wi‑Fi. The install and the app both want a wire.</li>
-        <li>ARM boards, phones, Apple silicon. umbrelOS on x86 only.</li>
-        <li>umbrelOS 2.0 beta. The downloads page leads with it; stay on 1.7.4 stable for a guardian box.</li>
+        <li>ARM boards, phones, Apple silicon. This path covers x86 mini PCs.</li>
+        <li>Beta releases of umbrelOS. Stay on the current stable release for a guardian box.</li>
         <li>Running umbrelOS from the USB stick itself. Install it onto the internal disk.</li>
       </ul>
     </div>
   </div>
 
-  <ol class="steps rv" style="margin-top:34px;">
+  <ol class="g-steps rv" style="margin-top:34px;">
     <li>
       <h3>Download the umbrelOS USB installer and check it</h3>
       <p>Two x86 files exist. You want the <b>USB installer</b>, which copies umbrelOS onto the internal disk. The other one, the plain disk image, runs umbrelOS off the stick and wears it out.</p>
-      <pre><code>https://download.umbrel.com/release/1.7.4/umbrelos-amd64-usb-installer.iso</code></pre>
+      <pre><code>https://download.umbrel.com/release/2.0.1/umbrelos-amd64-usb-installer.iso</code></pre>
       <p>Then check the download against Umbrel's published checksum. The expected value for this file is:</p>
-      <pre><code>d30f4e495630b79e946cb6e98cc0f0404a72f69291df5debd7e8908bf106ac40</code></pre>
-      <p class="fine">macOS: <code>shasum -a 256 umbrelos-amd64-usb-installer.iso</code> &#183; Windows PowerShell: <code>Get-FileHash umbrelos-amd64-usb-installer.iso</code> &#183; Linux: <code>sha256sum umbrelos-amd64-usb-installer.iso</code>. The full list is at <code>download.umbrel.com/release/1.7.4/SHA256SUMS</code>.</p>
+      <pre><code>ba4ff3571c19b8fc9152693c9eb47a14d8fd0bfa29df628c426b9532d7db4935</code></pre>
+      <p class="fine">macOS: <code>shasum -a 256 umbrelos-amd64-usb-installer.iso</code> &#183; Windows PowerShell: <code>Get-FileHash umbrelos-amd64-usb-installer.iso</code> &#183; Linux: <code>sha256sum umbrelos-amd64-usb-installer.iso</code>. The full list is at <code>download.umbrel.com/release/2.0.1/SHA256SUMS</code>.</p>
     </li>
     <li>
       <h3>Flash it to the USB stick</h3>
@@ -510,7 +262,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
     </li>
     <li>
       <h3>First boot and account</h3>
-      <p>Give it about five minutes. On your other computer open <code>http://umbrel.local</code>. On Windows try <code>http://umbrel</code>, or find the box's address in your router's device list and open that. Create the account and put the password in a password manager: on Umbrel it is also what protects the guardian dashboard. In Settings, install any 1.x update it offers.</p>
+      <p>Give it about five minutes. On your other computer open <code>http://umbrel.local</code>. On Windows try <code>http://umbrel</code>, or find the box's address in your router's device list and open that. Create the account and put the password in a password manager: on Umbrel it is also what protects the guardian dashboard. In Settings, install any update it offers.</p>
     </li>
     <li>
       <h3>Unplug the screen, fix the address, walk away</h3>
@@ -524,41 +276,41 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
 
 <!-- 03 BITCOIN NODE -->
 <section class="blk" id="bitcoin">
-  <div class="sec-head">
-    <div class="kicker">03 &#183; Bitcoin node</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">03 &#183; Bitcoin node</div>
     <h2>Install the Bitcoin node first and let it sync while you do the rest</h2>
     <p class="sec-sub">A mainnet guardian validates against a Bitcoin Core node <b>you</b> run on the same box, pruned or full. The initial sync is the slowest step of the whole setup, one to three days on an SSD and one to two weeks on a spinning USB disk, so it comes first: start it now, then carry on with the guardian install and setup while it runs. Nothing later waits for it, except selling your first seat.</p>
   </div>
 
-  <div class="cards rv">
-    <div class="card butter">
+  <div class="g-cards rv">
+    <div class="g-card butter">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4zM8 7v10M16 7v10"/></svg></div>
-      <h3>Disk: 500 GB, and it must be the system disk</h3>
-      <p>A pruned node keeps only recent blocks: with a 10 GB prune target it settles between 35 and 115 GB, which is what this guide assumes. The full chain is about 760 GB today and grows 60 to 80 GB a year, so run pruned unless you have the disk to spare. <span class="os-umbrel-only">Any Umbrel Home passes this, the 1 TB model included. </span><span class="os-umbrel">On umbrelOS 1.x apps keep their data on the disk umbrelOS was installed to, so the big disk has to be the one you installed onto. If umbrelOS is on a very small drive, fit a larger SSD and reinstall; a guardian comes back from its 12 words.</span><span class="os-startos">A Start9 server ships with far more room than a pruned node needs, so there is nothing to change. StartOS on your own box: services live on the data drive, so install StartOS onto the 500 GB SSD.</span></p>
+      <h3>Disk: 1 TB for a full guardian, on the system disk</h3>
+      <p>A pruned node keeps only recent blocks: with a 10 GB prune target it settles between 35 and 115 GB, which is what this guide assumes. The full chain is about 760 GB today and grows 60 to 80 GB a year, so run pruned unless you have the disk to spare. The guardian counts <b>80 GB of disk per seat</b>, so a 1 TB drive leaves room for the full 12 seats and a 500 GB drive for about 6. <span class="os-umbrel-only">Every Umbrel Home has at least 1 TB. </span><span class="os-umbrel">Keep it simple: install umbrelOS onto the big internal SSD, so the node and the guardian live on it. If umbrelOS is on a very small drive, fit a larger SSD and reinstall; a guardian comes back from its 12 words.</span><span class="os-startos">A Start9 server ships with far more room than a pruned node needs, so there is nothing to change. StartOS on your own box: services live on the data drive, so make that a 1 TB SSD.</span></p>
     </div>
-    <div class="card">
+    <div class="g-card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
       <h3>Time: leave it on and wired</h3>
       <p>Expect one to three days on an internal SSD with a decent connection, one to two weeks on a spinning USB disk, longer on Wi‑Fi or a metered line. The box must stay on the whole time.<span class="os-minipc"> The After Power Loss BIOS setting from the mini PC section is what makes that survivable.</span></p>
     </div>
-    <div class="card mint">
+    <div class="g-card mint">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <h3>What to keep at the end</h3>
-      <p>Three values the guardian may ask for: the node's <b>RPC address</b>, <b>RPC username</b> and <b>RPC password</b>. On both platforms the guardian normally reads them from the node it depends on, so you may never type them, but put them in your password manager the day you set the node up.</p>
+      <p>Nothing. On both platforms the guardian app connects to the node it depends on by itself: you never type an RPC address, username or password.</p>
     </div>
   </div>
 
-  <ol class="steps os-umbrel rv" style="margin-top:34px;">
+  <ol class="g-steps os-umbrel rv" style="margin-top:34px;">
     <li>
       <h3>Check the disk before anything else</h3>
       <div class="path"><span>umbrelOS</span><i>&#8250;</i><span>Settings</span><i>&#8250;</i><span>Storage</span></div>
-      <p>You need about 100 GB free today; 500 GB is comfortable for years. Less than that means the node fills the disk mid sync and stops. If the number is too small, go back to <a href="#box" data-switch="minipc">Prepare the mini PC</a>, fit the SSD, and reinstall onto it.</p>
+      <p>The pruned node needs about 100 GB, and the guardian counts 80 GB for each seat: 1 TB is enough for the full 12 seats. Less than that means the node fills the disk mid sync and stops. If the number is too small, go back to <a href="#box" data-switch="minipc">Prepare the mini PC</a>, fit the SSD, and reinstall onto it.</p>
     </li>
     <li>
       <h3>Install the Bitcoin Node app</h3>
       <div class="path"><span>App Store</span><i>&#8250;</i><span>Bitcoin</span><i>&#8250;</i><span>Bitcoin Node</span><i>&#8250;</i><span>Install</span></div>
-      <p>This is Umbrel's official app, powered by Bitcoin Core, in the main App Store rather than the Manifold community store. Version 1.4.0 (Sep 2026) ships Bitcoin Core v31.1. It starts syncing the moment it is installed. Prefer Knots? Umbrel's <b>Bitcoin Knots</b> app implements the same dependency, so the guardian app accepts it in place of Bitcoin Node and should work as well; the settings below are Bitcoin Node's.</p>
-      <p><a class="btn btn-ghost btn-sm" href="https://apps.umbrel.com/app/bitcoin" target="_blank" rel="noopener">Bitcoin Node on apps.umbrel.com &#8594;</a> &nbsp; <a class="btn btn-ghost btn-sm" href="https://github.com/getumbrel/umbrel-bitcoin" target="_blank" rel="noopener">Source on GitHub &#8594;</a></p>
+      <p>This is Umbrel's official app, powered by Bitcoin Core, in the main App Store. Version 1.5.0 (December 2026) ships Bitcoin Core v32.1. It starts syncing the moment it is installed. Prefer Knots? Umbrel's <b>Bitcoin Knots</b> app implements the same dependency, so the guardian app accepts it in place of Bitcoin Node and should work as well; the settings below are Bitcoin Node's.</p>
+      <p><a class="g-btn g-btn-ghost g-btn-sm" href="https://apps.umbrel.com/app/bitcoin" target="_blank" rel="noopener">Bitcoin Node on apps.umbrel.com &#8594;</a> &nbsp; <a class="g-btn g-btn-ghost g-btn-sm" href="https://github.com/getumbrel/umbrel-bitcoin" target="_blank" rel="noopener">Source on GitHub &#8594;</a></p>
     </li>
     <li>
       <h3>Five settings to check, once</h3>
@@ -568,7 +320,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
         <tr><th>Setting</th><th>Value</th><th>Why</th></tr>
         <tr><td><b>Prune Old Blocks</b></td><td>10 GB</td><td>Keeps the node between 35 and 115 GB. Tested across seven production guardians in September 2026; umbrelOS reclaims the space on its own once the node catches up.</td></tr>
         <tr><td><b>Bitcoin Network</b></td><td>Mainnet</td><td>The default; the guardian needs the main network.</td></tr>
-        <tr><td><b>Bitcoin Core Version</b></td><td>Always use the latest version</td><td>Keeps the node current; v31.1 as of September 2026.</td></tr>
+        <tr><td><b>Bitcoin Core Version</b></td><td>Always use the latest version</td><td>Keeps the node current; v32.1 as of December 2026.</td></tr>
         <tr><td><b>Enable Transaction Indexing</b></td><td>Off</td><td>umbrelOS turns it off for you when pruning is on. An index written before you enabled pruning stays on disk: it is dead weight rather than a problem, and clearing it is optional.</td></tr>
         <tr><td><b>Cache Size</b></td><td>2000 MB on a 16 GB box, 1000 MB on 8 GB</td><td>Speeds up the initial sync noticeably. You can lower it again afterwards.</td></tr>
       </table></div>
@@ -579,58 +331,55 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
       <p>The app's home screen shows the current <b>block height</b>, a <b>Synchronizing</b> percentage and the peers it is connected to. The percentage misleads: it is weighted by transactions, and early blocks hold almost none, so it sits under 1 percent for the first day while the block count climbs past hundreds of thousands, then races through the last years. Watch the block height instead and compare it with a public explorer such as <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>; when the two numbers match, the sync is done.</p>
     </li>
     <li>
-      <h3>Know where the RPC details live</h3>
-      <div class="path"><span>Bitcoin Node</span><i>&#8250;</i><span>Connect</span><i>&#8250;</i><span>Bitcoin Core RPC</span></div>
-      <p>The guardian app declares Bitcoin Node as a dependency and reads the RPC connection from it, so you should not need to type anything. If the wizard ever asks, the Connect panel shows <b>Host</b>, <b>Port</b> (8332), <b>Username</b> and <b>Password</b>. The password is generated by the app and always visible here, so it cannot be lost, but a reinstall of the app generates a new one.</p>
+      <h3>Nothing to copy</h3>
+      <p>The guardian app declares Bitcoin Node as a dependency, and Umbrel hands it the node&#8217;s RPC connection, so there is nothing to type or keep.</p>
     </li>
     <li>
       <h3>Done when</h3>
       <ul class="check" style="margin-top:6px;">
         <li>Block height matches the explorer and the app no longer says Synchronizing.</li>
         <li>Prune Old Blocks is set to 10 GB and the disk still shows at least 10 percent free.</li>
-        <li>You know where the RPC details are (Bitcoin Node &#8250; Connect), in case the app ever asks.</li>
         <li>The box has been left on since; a node that is switched off falls behind and has to catch up before a guardian can use it.</li>
       </ul>
     </li>
   </ol>
 
-  <ol class="steps os-startos rv" style="margin-top:34px;">
+  <ol class="g-steps os-startos rv" style="margin-top:34px;">
     <li>
       <h3>Install Bitcoin Core from the Start9 registry</h3>
       <div class="path"><span>StartOS</span><i>&#8250;</i><span>Marketplace</span><i>&#8250;</i><span>Bitcoin Core</span><i>&#8250;</i><span>Install</span></div>
-      <p>Start9's own package, Bitcoin Core v31.1 (release v31.1_16, Sep 6, 2026). Bitcoin Knots from the same registry works as well; this guide follows Bitcoin Core. It installs onto the StartOS data drive, which on a Start9 server is already 2 TB or more.</p>
-      <p><a class="btn btn-ghost btn-sm" href="https://github.com/Start9Labs/bitcoin-core-startos" target="_blank" rel="noopener">Package on GitHub &#8594;</a> &nbsp; <a class="btn btn-ghost btn-sm" href="https://docs.start9.com/latest/service-guides/bitcoin/index.html" target="_blank" rel="noopener">Start9 Bitcoin guide &#8594;</a></p>
+      <p>Start9's own package, Bitcoin Core v32.1 (release v32.1_9, Dec 9, 2026). Bitcoin Knots from the same registry works as well; this guide follows Bitcoin Core. It installs onto the StartOS data drive, which on a Start9 server is already 2 TB or more.</p>
+      <p><a class="g-btn g-btn-ghost g-btn-sm" href="https://github.com/Start9Labs/bitcoin-core-startos" target="_blank" rel="noopener">Package on GitHub &#8594;</a> &nbsp; <a class="g-btn g-btn-ghost g-btn-sm" href="https://docs.start9.com/bitcoin-guides/" target="_blank" rel="noopener">Start9 Bitcoin guide &#8594;</a></p>
     </li>
     <li>
       <h3>Set pruning before the sync gets far</h3>
       <div class="path"><span>Bitcoin Core</span><i>&#8250;</i><span>Actions</span></div>
-      <p>Start9's package sizes itself to the disk: on a drive under about 900 GB it installs <b>pruned</b>, on anything larger it defaults to a <b>full archival node</b>. A guardian is happy either way. To run pruned on a larger drive, open Actions &#8250; Other, enable pruning, set the target to <b>10000 MB</b>, turn the transaction index (txindex) off, and save. StartOS reclaims the space on its own once the node catches up.</p>
+      <p>Start9's package sizes itself to the disk: on a drive under about 900 GB it runs <b>pruned</b>, on anything larger it defaults to a <b>full archival node</b>. A guardian is happy either way. To keep less on a larger drive, open the <b>Other Settings</b> action and set how much to keep, for example <b>10000 MiB</b> (0 means a full archival node).</p>
     </li>
     <li>
       <h3>Watch the sync</h3>
-      <p>The service page shows the block height and sync state. Start9 quotes "under a day to several days" depending on hardware and bandwidth; a spinning USB disk stretches that to weeks. Compare the block height with <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>; matching numbers mean done.</p>
+      <p>The <b>Dashboard</b> tab shows the sync progress. Start9 quotes "several hours to a few days" depending on hardware, disk and network; a spinning USB disk stretches that to weeks. Compare the block height with <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a>; matching numbers mean done.</p>
     </li>
     <li>
-      <h3>Know where the RPC credentials live</h3>
-      <div class="path"><span>Bitcoin Core</span><i>&#8250;</i><span>Properties</span></div>
-      <p>On StartOS the guardian package reads the node's RPC address and credentials from the Bitcoin Core service it depends on, so you should not need to copy anything. If the wizard ever asks, <b>Properties</b> shows the <b>RPC username</b> and <b>password</b> (and a QuickConnect code for wallets). If a password is ever lost, the <b>Delete RPC Users</b> action removes the old user so a new one can be created.</p>
+      <h3>Nothing to copy</h3>
+      <p>On StartOS the guardian package finds the Bitcoin service and signs in with the credentials file Bitcoin publishes for the services that depend on it, so there are no RPC credentials to copy and nothing to change in Bitcoin&#8217;s settings.</p>
     </li>
   </ol>
 
-  <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>How the guardian finds the node.</b> The guardian app takes the node's RPC address and credentials from the platform: on Umbrel, apps normally read them from the Bitcoin Node app they depend on; on StartOS, from the Bitcoin Core service. Keep the details in your password manager in case the app asks for them.</div></div>
+  <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>How the guardian finds the node.</b> The platform hands the guardian app the node&#8217;s address and credentials: on Umbrel, from the Bitcoin Node app it depends on; on StartOS, from the Bitcoin service. There is nothing to copy or keep.</div></div>
 </section>
 
 <!-- 02 INSTALL -->
 <section class="blk" id="install">
-  <div class="sec-head">
-    <div class="kicker">04 &#183; Install</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">04 &#183; Install</div>
     <h2 class="os-umbrel">Install on Umbrel</h2>
     <h2 class="os-startos">Install on Start9 (StartOS)</h2>
     <p class="sec-sub os-umbrel"><a href="https://apps.umbrel.com/app/manifold-fedimint-guardian" target="_blank" rel="noopener">Manifold Fedimint Guardian</a> is available directly from the Umbrel App Store, so Umbrel installs and updates it like any other app. The dashboard is protected by an app password that Umbrel generates and shows on the app&#8217;s page.</p>
     <p class="sec-sub os-startos">StartOS installs Manifold Fedimint Guardian from the Start9 Community Registry, so there&#8217;s no file to download. The dashboard has its own generated password, shown by an action inside StartOS.</p>
   </div>
 
-  <ol class="steps os-umbrel rv">
+  <ol class="g-steps os-umbrel rv">
     <li>
       <h3>Have umbrelOS running, up to date, and open its dashboard</h3>
       <p>Install umbrelOS on the box if you have not (<a href="https://umbrel.com/umbrelos" target="_blank" rel="noopener">umbrel.com/umbrelos</a>: flash a USB stick, boot the box from it, follow the on screen setup). Then open the Umbrel dashboard, sign in, and install any pending umbrelOS updates from Settings.</p>
@@ -643,32 +392,30 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
     <li>
       <h3>Open the app</h3>
       <p>Click the app tile. The guardian dashboard opens and asks for a password: use the app password Umbrel shows on the app's page (Umbrel generates it for you). It then lands on the setup wizard described in the next section.</p>
-      <div class="call warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Known quirk.</b> The screen before the wizard may briefly flash an <code>[object Object]</code> error. It is a display bug; the wizard works. Reload if it does not appear within a few seconds.</div></div>
     </li>
   </ol>
 
-  <ol class="steps os-startos rv">
+  <ol class="g-steps os-startos rv">
     <li>
-      <h3>Make sure StartOS is on 0.4.0 stable or later</h3>
+      <h3>Make sure StartOS is on 0.4.2 or later</h3>
       <div class="path"><span>System</span><i>&#8250;</i><span>Software Update</span></div>
       <p>Older versions can&#8217;t install this package. Update the OS first.</p>
-      <p class="fine">Bare mini PC? StartOS installs like umbrelOS does: download <code>x86_64.iso</code> from Start9's releases, flash it with balenaEtcher to an 8 GB stick, boot from it with Secure Boot off, and run the setup wizard at <code>http://start.local</code>. Start9's guide: <a href="https://docs.start9.com/latest/flashing-guides/os-x86.html" target="_blank" rel="noopener">docs.start9.com &#8250; flashing guides &#8250; x86</a>. The mini PC shopping list and BIOS settings in this guide's Mini PC path apply to StartOS too.</p>
+      <p class="fine">Bare mini PC? StartOS installs like umbrelOS does: download the Standard x86_64 image from Start9's releases, check it against the published checksum, flash it with balenaEtcher to a USB stick, boot from it, and run the setup wizard at <code>http://start.local</code>. Start9's guide: <a href="https://docs.start9.com/start-os/installing-startos.html" target="_blank" rel="noopener">docs.start9.com &#8250; Installing StartOS</a>. The mini PC shopping list and BIOS settings in this guide's Mini PC path apply to StartOS too.</p>
     </li>
     <li>
       <h3>Install from the Community Registry</h3>
       <p>Open the <b>Manifold Fedimint Guardian</b> listing in the Start9 <a href="https://marketplace.start9.com/?registry=https:%2F%2Fcommunity-registry.start9.com%2F&amp;id=manifold-fedimint-guardian" target="_blank" rel="noopener">Community Registry</a> and select <b>Install</b>.</p>
       <p>If the link doesn&#8217;t open on your server, go to <b>Marketplace</b> in StartOS, switch the registry to <b>Community Registry</b> (<code>https://community-registry.start9.com/</code>), search for <b>Manifold Fedimint Guardian</b>, and install it.</p>
       <p>StartOS will ask you to install <b>Bitcoin</b> too if it isn&#8217;t already running. Manifold needs a local Bitcoin node for the mainnet chain.</p>
-      <p class="fine">After installing, generate the dashboard password before running the app.</p>
+    </li>
+    <li>
+      <h3>Set the dashboard password</h3>
+      <div class="path"><span>Actions</span><i>&#8250;</i><span>Set Dashboard Password</span></div>
+      <p>StartOS holds the service on this task until you run it. Copy the password it shows into your password manager: StartOS has no authenticating proxy in front of apps, so the dashboard protects itself with this password. Running the action again makes a new password and signs every session out.</p>
     </li>
     <li>
       <h3>Start the service</h3>
-      <p>Start the <b>Manifold Fedimint Guardian</b> service and wait until the <b>Operator Dashboard</b> health check turns green.</p>
-    </li>
-    <li>
-      <h3>Get the dashboard password</h3>
-      <div class="path"><span>Actions tab</span><i>&#8250;</i><span>Show Dashboard Password</span></div>
-      <p>Copy it. StartOS has no authenticating proxy in front of apps, so the dashboard protects itself with this generated password.</p>
+      <p>Start the <b>Manifold Fedimint Guardian</b> service and wait until the <b>Operator Dashboard</b> health check turns green. If a <b>Bitcoin Connection</b> check asks you to update Bitcoin, install Bitcoin&#8217;s update; the guardian starts on its own afterwards.</p>
     </li>
     <li>
       <h3>Open the dashboard and sign in</h3>
@@ -680,82 +427,83 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
 
 <!-- 03 SETUP -->
 <section class="blk" id="setup">
-  <div class="sec-head">
-    <div class="kicker">05 &#183; Set up the guardian</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">05 &#183; Set up the guardian</div>
     <h2>The five screen setup wizard</h2>
     <p class="sec-sub">Setup happens once, in the dashboard. Every step is saved as you go, so a closed tab or a restarted box resumes where you left off. The same five screens on Umbrel and Start9. The dashboard still uses the technical name in a few of its own labels; read them as Manifold Fedimint Guardian.</p>
   </div>
 
-  <ol class="steps rv">
+  <ol class="g-steps rv">
     <li>
       <span class="stepnum">SCREEN 1</span>
       <h3>Choose: start fresh, or recover</h3>
       <p>Two doors. <b>Start fresh</b> generates a fresh recovery phrase and starts with no seats. This is the usual choice. <b>Recover from your phrase</b> rebuilds a guardian host whose original box is gone, from its 12 words, and brings its seats back with it.</p>
       <p class="fine">Recovery is only offered here. Once a host is set up, the choice is made and cannot be revisited on that host.</p>
-      <div class="shot"><img src="media/guardian-guide/setup-doors.png" alt="Setup screen 1: Start fresh, or Recover from your phrase" width="1000" height="820" loading="lazy"></div>
+      <div class="shot"><img src="media/guardian-guide/setup-doors.png" alt="Setup screen 1: Start fresh, or Recover from your phrase" width="1000" height="520" loading="lazy"></div>
     </li>
     <li>
       <span class="stepnum">SCREEN 2</span>
       <h3>"Record your recovery phrase"</h3>
       <p>Click <b>Reveal phrase</b> and write the 12 words down on paper, in order. They are never stored in the browser, and there is no other backup: losing them loses every seat's guardian identity. Then click <b>I've written it down, continue</b>.</p>
       <div class="call stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><b>Do not photograph or type the phrase anywhere.</b> Anyone holding these words owns your guardians and everything they earn. You can reveal them again later from the Backup page if you need to check your copy.</div></div>
-      <div class="shot"><img src="media/guardian-guide/setup-phrase.png" alt="Setup screen 2: the twelve word recovery phrase" width="1000" height="820" loading="lazy"></div>
+      <div class="shot"><img src="media/guardian-guide/setup-phrase.png" alt="Setup screen 2: the twelve word recovery phrase" width="1000" height="432" loading="lazy"></div>
     </li>
     <li>
       <span class="stepnum">SCREEN 3</span>
-      <h3>"Get approved"</h3>
-      <p>The screen shows a QR code and your <b>Manifold Fedimint Guardian ID</b> (a 64 character string). Ambassadors only see guardian hosts whose ID carries a Fedi verification authorization, so this step cannot be skipped.</p>
-      <p>Approve it with your own Fedi verification: open the Holder app, scan the QR code (or click <b>Copy the authorization request</b> and paste it into the app) and sign. Back in the wizard, click <b>Check now</b>. It does not poll in the background, so nothing happens until you click.</p>
-      <p class="fine">When the relay carries your authorization the status changes to "Authorization observed" and the wizard moves on to the terms by itself after two seconds.</p>
-      <div class="shot"><img src="media/guardian-guide/setup-authorization.png" alt="Setup screen 3: QR code and Manifold Fedimint Guardian ID, waiting for an approval" width="1000" height="820" loading="lazy"></div>
+      <h3>"Approve your host"</h3>
+      <p>The screen walks you through approving this host with your <b>Trusted badge</b> in PeerBadge, on your phone. Ambassadors only see guardian hosts approved this way.</p>
+      <p>Open <a href="https://app.peerbadge.org" target="_blank" rel="noopener">app.peerbadge.org</a>, tap <b>My badges</b>, tap your badge, then <b>Authorize application</b>. Scan the code the screen shows (on the same phone, copy the authorization request and tap <b>Paste code</b> instead), then tap <b>Authorize and publish</b>. Back in the wizard, click <b>Check approval</b>. It does not check in the background, so nothing happens until you click.</p>
+      <p class="fine">Once your approval is found the screen says "Approved" and moves on to the terms by itself after two seconds. The screen&#8217;s help panel covers the usual snags, such as a phone camera opening a web search instead of PeerBadge&#8217;s scanner.</p>
+      <div class="shot"><img src="media/guardian-guide/setup-authorization.png" alt="Setup screen 3: approve your host in PeerBadge by scanning the code shown" width="1000" height="1027" loading="lazy"></div>
     </li>
     <li>
       <span class="stepnum">SCREEN 4</span>
       <h3>"Accept the terms of service"</h3>
       <p>The wizard shows the Fedi-Verified Guardian Terms of Service. Read them and click <b>Accept and continue</b>; the price step does not open until you have.</p>
-      <div class="shot"><img src="media/guardian-guide/setup-terms.png" alt="Setup screen 4: accept the terms of service" width="1000" height="820" loading="lazy"></div>
+      <div class="shot"><img src="media/guardian-guide/setup-terms.png" alt="Setup screen 4: accept the terms of service" width="1000" height="567" loading="lazy"></div>
     </li>
     <li>
       <span class="stepnum">SCREEN 5</span>
       <h3>"Set your price"</h3>
-      <p><b>Maximum active seats</b> is prefilled with the RAM based recommendation; lower it if the box does other work. <b>Price per seat (sats)</b> is the whole offer: the gross amount an Ambassador pays for one seat, before mint and Lightning fees. The dashboard suggests the equivalent of $2 to $3; a lower price fills seats sooner.</p>
+      <p><b>Price per seat (sats)</b> is the whole offer: the gross amount an Ambassador pays for one seat, before mint and Lightning fees. The dashboard suggests the equivalent of $2 to $3; a lower price fills seats sooner.</p>
+      <p>The same screen asks whether your internet plan has a <b>monthly data limit</b>. If it has, enter it, and the guardian sells no more seats than fit in it; if not, choose <b>No monthly limit</b>. You do not set a seat count here: the guardian works it out (see <a href="#requirements">Requirements</a>).</p>
       <p>Click <b>Finish setup</b>. Leaving the price blank finishes setup without selling anything; you can set a price any time from the Overview.</p>
       <div class="call info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Expect "Loading…" for about two minutes after this step.</b> The host joins the network's shared setup payment federation, the one Ambassadors pay you through, and scans its history once. It only happens the first time.</div></div>
-      <div class="shot"><img src="media/guardian-guide/setup-price.png" alt="Setup screen 5: maximum active seats and price per seat" width="1000" height="820" loading="lazy"></div>
+      <div class="shot"><img src="media/guardian-guide/setup-price.png" alt="Setup screen 5: price per seat and the monthly data question" width="1000" height="669" loading="lazy"></div>
     </li>
   </ol>
-  <div class="call ok rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>You are set up.</b> The dashboard now opens on the Overview with five pages in the left menu: Overview, Authorization, Seats, Payouts and Backup. Your host has a two word name (for example <i>cranked-bonobo</i>) that Ambassadors and support can recognise it by; it is shown top left and as <b>Host name</b> on the Backup page.</div></div>
+  <div class="call ok rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>You are set up.</b> The dashboard now opens on the Overview. The left menu has Overview, Guardian badge, Seats, Payouts, Backup, Health and Support. Your host has a two word name (for example <i>cranked-bonobo</i>) that Ambassadors and support can recognise it by; it is shown top left and as <b>Host name</b> on the Backup page.</div></div>
   <div class="shot rv"><img src="media/guardian-guide/overview-fresh.png" alt="Overview right after setup: nothing sold yet" width="1000" height="820" loading="lazy"></div>
   <p class="shot-cap"><b>Overview right after setup.</b> Zero everywhere is normal. The next section is about getting from here to the first sale.</p>
 </section>
 
 <!-- 04 DISCOVER -->
 <section class="blk" id="discover">
-  <div class="sec-head">
-    <div class="kicker">06 &#183; Get discovered</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">06 &#183; Get discovered</div>
     <h2>Three conditions</h2>
     <p class="sec-sub">A host is invisible to Ambassadors until it has an authorization, a price, and a payment federation it can be paid through. The dashboard shows all three. Then the software publishes your advertisement and keeps it fresh on its own.</p>
   </div>
   <ul class="check rv">
-    <li><b>Authorization observed.</b> Open <b>Authorization</b> in the left menu. It should list at least one approver under "Approved by". This is the approval from screen 3.</li>
-    <li><b>A price is set.</b> The Overview's "Seat price" card shows a price per seat rather than "Not selling seats". Change it any time with <b>Change price and seats</b>.</li>
+    <li><b>Host approved.</b> Open <b>Guardian badge</b> in the left menu. It should list at least one approver under "Approved by". This is the approval from screen 3.</li>
+    <li><b>A price is set.</b> The Overview's "Seat availability" card shows a price per seat rather than "Not selling seats". Change it any time with <b>Change price and seats</b>.</li>
     <li><b>A payment federation is listed.</b> Open <b>Payouts</b> and look under <b>Seat sales</b>. At least one payment federation should be listed as accepting payments. You did not add it and cannot remove it: membership follows the network's published setup payment policy, and the host joins automatically.</li>
     <li><b>Confirm.</b> The Overview banner reads <b>Advertised and healthy</b>. That is the whole check. Anyone can additionally see your advertisement (a kind 37701 Nostr event) published from your service Nostr key on the Manifold relay.</li>
   </ul>
-  <div class="call warn rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Still not advertised after a few minutes?</b> The loop runs every 30 minutes, and a cycle that fires while the wallet is still opening (about three minutes after a start) is skipped silently. Wait until Payouts lists the federation under Seat sales, then restart the app once (<span class="os-umbrel">Umbrel: the app tile's <b>&#8943;</b> menu &#8250; <b>Restart</b></span><span class="os-startos">StartOS: <b>Stop</b> the service, then <b>Start</b> it again</span>); a restart publishes immediately.</div></div>
+  <div class="call warn rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Still not advertised?</b> The Overview lists what needs your attention, and <b>Health</b> shows which readiness check is failing and what to check.</div></div>
 </section>
 
 <!-- 05 EARN -->
 <section class="blk" id="earn">
-  <div class="sec-head">
-    <div class="kicker">07 &#183; Earn</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">07 &#183; Earn</div>
     <h2>What happens when someone buys your seat</h2>
     <p class="sec-sub">You do nothing. Ambassadors pick, pay and form the federation from the Fedi app; the host accepts, starts a guardian and reports. Here is what you will see, and where the money comes from.</p>
   </div>
-  <ol class="steps rv">
+  <ol class="g-steps rv">
     <li>
       <h3>An Ambassador assembles a guardian set</h3>
-      <p>In the Fedi app the Ambassador opens Wallets, taps Create, and the app assembles a set of guardians from advertised guardian hosts: cheapest first, then most free slots. One Ambassador buys at most one seat from your host per federation.</p>
+      <p>In the Fedi app the Ambassador creates a federation, and the app assembles a set of guardians from advertised guardian hosts. One Ambassador buys at most one seat from your host per federation.</p>
     </li>
     <li>
       <h3>They pay once, for the whole set</h3>
@@ -765,88 +513,88 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
     <li>
       <h3>A seat appears and forms the federation</h3>
       <p>Open <b>Seats</b>. The new seat moves from Created to DKG (the guardians generating their shared keys) to <b>Running</b>. From then on your box is one of that federation's guardians. Click a seat for its detail page: federation, health, fee policy and payment evidence.</p>
-      <div class="shot"><img src="media/guardian-guide/seats-mixed.png" alt="Seats page with seats in different states" width="1000" height="820" loading="lazy"></div>
+      <div class="shot"><img src="media/guardian-guide/seats-mixed.png" alt="Seats page with seats in different states" width="1000" height="1153" loading="lazy"></div>
     </li>
     <li>
       <h3>Fees accrue for as long as the federation runs</h3>
-      <p>Every transaction members make inside the federation pays a small fee, split by a fixed rule: the Ambassador holds <b>4 shares</b>, <b>each guardian 1 share</b>, and <b>1 share</b> is the guardian verification fee, so a federation with 10 guardians has 15 shares and you hold one of them. The rate starts at 0.5% (5,000 ppm) and the Ambassador can change it within the network's bounds. Your share is remitted into a per seat fee account that you collect from Payouts.</p>
+      <p>Every transaction members make inside the federation pays a small fee, split by a fixed rule: the Ambassador holds <b>4 shares</b>, <b>each guardian 1 share</b>, and <b>1 share</b> is the guardian verification fee, so a federation with 10 guardians has 15 shares and you hold one of them. The rate starts at 0.5% (5,000 ppm) and the Ambassador can change it within the network's bounds. Your share is remitted into a per seat fee account that you withdraw from on Payouts.</p>
     </li>
   </ol>
-  <div class="shot rv"><img src="media/guardian-guide/overview-earnings.png" alt="Overview with seat sales and guardian fees over several days" width="1000" height="993" loading="lazy"></div>
-  <p class="shot-cap"><b>Overview with revenue.</b> The four tiles are Held in federations, Earned all time, Seat sales all time and Guardian fees all time. Everything is gross. The Earnings list groups seat sales and fee remittances by day. A dash means the host could not read that figure yet, not that it is zero.</p>
+  <div class="shot rv"><img src="media/guardian-guide/overview-earnings.png" alt="Overview with seat sales and guardian fees over several days" width="1000" height="1151" loading="lazy"></div>
+  <p class="shot-cap"><b>Overview with revenue.</b> The four tiles are Held in federations; Earned, all time; Seat sales, all time; and Guardian fees, all time. Everything is gross. The Earnings list groups seat sales and fee remittances by day. A dash means the host could not read that figure yet, not that it is zero.</p>
   
 </section>
 
 <!-- 06 WITHDRAW -->
 <section class="blk" id="withdraw">
-  <div class="sec-head">
-    <div class="kicker">08 &#183; Withdraw</div>
-    <h2>Payouts: one address, two kinds of revenue</h2>
-    <p class="sec-sub">Payouts is the only page where money leaves the host. It is ordered the way the software is: payout address first, then seat sales, then guardian fees. A withdrawal always sends the largest amount the wallet can economically fund, through a gateway the software selects. There is no amount to type and no gateway to pick.</p>
+  <div class="g-sec-head">
+    <div class="g-kicker">08 &#183; Withdraw</div>
+    <h2>Payouts: two kinds of revenue, two ways out</h2>
+    <p class="sec-sub">Payouts is the page where money leaves the host: seat sales for each payment federation, then guardian fees for each seat. Every balance has one <b>Withdraw</b> button, where you choose Lightning or ecash. A withdrawal sends the largest amount the wallet can economically fund; there is no amount to type. The page also lists payouts in progress and your payout history.</p>
   </div>
-  <ol class="steps rv">
+  <ol class="g-steps rv">
     <li>
-      <h3>Save a payout address</h3>
-      <p>In the <b>Payout address</b> card, paste a <b>Lightning address or LNURL-pay</b> link (for example <code>you@wallet.example</code>) and click <b>Save address</b>. Every withdrawal reuses it. A bolt11 invoice is refused because it can only be paid once.</p>
-      
+      <h3>Choose how you get paid</h3>
+      <p><b>Lightning:</b> save a <b>Lightning address or LNURL-pay</b> link once (for example <code>you@wallet.example</code>); every Lightning withdrawal reuses it. A bolt11 invoice is refused because it can only be paid once. A Lightning payout shows as sent only once it has arrived.</p>
+      <p><b>Ecash:</b> the dialog shows one QR code for the whole balance. Scan it with the Fedi app and the ecash lands in your wallet there.</p>
     </li>
     <li>
       <h3>Withdraw seat sales</h3>
       <p>The <b>Seat sales</b> table lists each payment federation your host has been paid through, with its balance. Click <b>Withdraw</b> on a row. A small residue can stay behind when notes cannot cover the fees; that is expected and it goes out with the next sale.</p>
     </li>
     <li>
-      <h3>Collect, then withdraw guardian fees</h3>
-      <p>Guardian fees take two clicks per seat, because the money first has to be released from the federation's fee pool into ordinary ecash: <b>1. Collect fees</b>, then <b>2. Withdraw</b>. Part of a collection can stay locked until the federation's next cycle; the dashboard shows it as awaiting the cycle and you collect it next time.</p>
-      <p class="fine">Collecting works without a payout address, since it moves money inside the host. Withdrawing does not.</p>
+      <h3>Withdraw guardian fees</h3>
+      <p>The <b>Guardian fees</b> table has one row per seat, with two amounts: <b>In the fee pool</b> and <b>Ready to withdraw</b>. Click <b>Withdraw</b> on a row. If fees are still in the pool, the dialog offers to <b>Collect</b> them first so they go out with this withdrawal. Part of a collection can stay locked until the federation&#8217;s next cycle; the dialog says how much, and you collect it next time.</p>
+      <p class="fine">Collecting mints ecash at about 0.1 sat per note, so a very small collection loses proportionally more of itself.</p>
     </li>
     <li>
-      <h3>Keep the operation id</h3>
-      <p>Each withdrawal shows an operation id with a copy button. It is the reference support will ask for if a payment needs tracing.</p>
+      <h3>Keep the operation ID</h3>
+      <p>Each withdrawal is listed in the payout history with its operation ID. It is the reference support will ask for if a payment needs tracing. A Lightning payout that stopped without a result the guardian can read shows as <b>Needs attention</b>.</p>
     </li>
   </ol>
-  <div class="shot rv"><img src="media/guardian-guide/payouts.png" alt="Payouts page: payout address, seat sales withdrawal, guardian fee collect and withdraw" width="1000" height="1193" loading="lazy"></div>
-  <p class="shot-cap"><b>Payouts with revenue on both sides.</b> Payout address at the top, then per federation seat sales, then per seat guardian fees with their two step buttons.</p>
+  <div class="shot rv"><img src="media/guardian-guide/payouts.png" alt="Payouts page: a payout in progress, the Lightning payout address, seat sales, guardian fees and payout history" width="1120" height="1154" loading="lazy"></div>
+  <p class="shot-cap"><b>Payouts with revenue on both sides.</b> An ecash payout waiting to be scanned, the Lightning payout address, seat sales per federation, guardian fees per seat, and the payout history.</p>
 </section>
 
 <!-- 07 MAINTAIN -->
 <section class="blk" id="maintain">
   <div class="band rv"><div class="glow"></div>
-    <div class="kicker">09 &#183; Keep it running</div>
+    <div class="g-kicker">09 &#183; Keep it running</div>
     <h2>A guardian's only job is to stay up</h2>
     <p class="sec-sub">Every running seat is one of the guardians a real federation depends on. Nothing needs daily attention, but these five things are yours to own.</p>
     <div class="grid">
-      <div class="g"><span class="num">01</span><h3>Updates are manual, and due the day the network asks</h3><p><span class="os-umbrel">Umbrel shows an Update button on the app once the store has a new version.</span><span class="os-startos">StartOS shows an update for the service once the Community Registry has a new version.</span> When the network names a newer release than yours, the dashboard takes the screen over with a notice; out of date hosts show up in the app as "not enough guardians" or "unauthorized request". Data survives updates, not uninstall.</p></div>
+      <div class="g"><span class="num">01</span><h3>Updates are manual, and due the day the network asks</h3><p><span class="os-umbrel">Umbrel shows an Update button on the app once the store has a new version.</span><span class="os-startos">StartOS shows an update for the service once the Community Registry has a new version.</span> When the network names a newer release than yours, the dashboard takes the screen over with an <b>Update required</b> notice; update the same day. Data survives updates, not uninstall.</p></div>
       <div class="g"><span class="num">02</span><h3>Keep the node synced</h3><p>The guardian is only as current as its Bitcoin node. The Bitcoin Node app updates like any other app, and after an outage it catches up by itself. If a federation reports trouble, check the block height against mempool.space before anything else.</p></div>
       <div class="g"><span class="num">03</span><h3>The 12 words are the whole backup</h3><p>Every key is derived from them and your seat records are published, encrypted, to the relay. The Backup page shows your host name, keys, and a Reveal recovery phrase link. Nothing else to export.</p></div>
       <div class="g"><span class="num">04</span><h3>One phrase, one host</h3><p>Recovery is only possible while setting up a fresh host ("Recover from your phrase"). Never run two boxes from the same words: two guardians with one identity would contradict each other and break the federation.</p></div>
-      <div class="g"><span class="num">05</span><h3>Change price and capacity any time</h3><p>Overview &#8250; Change price. A blank price stops selling; 0 gives seats away and keeps you advertised. Seat capacity is on the same page and can never go below the seats already active.</p></div>
+      <div class="g"><span class="num">05</span><h3>Change price and capacity any time</h3><p>Overview &#8250; <b>Change price and seats</b> opens the Seat price page. A blank price stops selling; 0 gives seats away and keeps you advertised. A seat limit you set there can lower what the guardian works out, never raise it, and never goes below the seats already active.</p></div>
     </div>
   </div>
   <div class="shots2 rv">
-    <div><div class="shot" style="margin-top:0;"><img src="media/guardian-guide/backup.png" alt="Backup page: host name, keys, reveal recovery phrase" width="1000" height="820" loading="lazy"></div><p class="shot-cap"><b>Backup.</b> Name, service key, service Nostr key, and the phrase behind a deliberate extra click.</p></div>
-    <div><div class="shot" style="margin-top:0;"><img src="media/guardian-guide/offer.png" alt="Seat price page: seat capacity and price per seat" width="1000" height="820" loading="lazy"></div><p class="shot-cap"><b>Seat price.</b> Seat capacity and price are saved separately; each change re-issues the offer to Ambassadors.</p></div>
+    <div><div class="shot" style="margin-top:0;"><img src="media/guardian-guide/backup.png" alt="Backup page: host name, keys, reveal recovery phrase" width="1000" height="820" loading="lazy"></div><p class="shot-cap"><b>Backup.</b> Host name, service pubkey and Manifold Fedimint Guardian ID, with the phrase behind a deliberate extra click.</p></div>
+    <div><div class="shot" style="margin-top:0;"><img src="media/guardian-guide/offer.png" alt="Seat price page: seat capacity and price per seat" width="1000" height="866" loading="lazy"></div><p class="shot-cap"><b>Seat price.</b> Seat capacity, monthly data and price are saved separately. Here the seat limit is automatic, and this new host has unlocked 3 seats so far.</p></div>
   </div>
 </section>
 
 <!-- 08 TROUBLESHOOT -->
 <section class="blk" id="trouble">
-  <div class="sec-head">
-    <div class="kicker">10 &#183; Troubleshooting</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">10 &#183; Troubleshooting</div>
     <h2>When something looks wrong</h2>
     <p class="sec-sub">Most of these are waits, not failures.</p>
   </div>
   <div class="trouble rv">
     <div class="r h"><span>What you see</span><span>Why</span><span>What to do</span></div>
     <div class="r"><b>"Loading…" for minutes right after setup</b><span>First join of the setup payment federation scans its whole history.</span><span>Wait. About two minutes, once only.</span></div>
-    <div class="r"><b>Price set, but no "Advertised and healthy"</b><span>The advertisement loop skipped a cycle while the wallet was still opening, and nothing wakes it.</span><span>Check that Payouts lists a federation under Seat sales, then restart the app once. <span class="os-umbrel">Umbrel: app &#8943; &#8250; Restart.</span><span class="os-startos">StartOS: Stop, then Start.</span></span></div>
-    <div class="r"><b>Authorization never observed</b><span>The authorization was signed over a different key, or the relay read has not been repeated.</span><span>Compare the full key on the Authorization page with the one your Holder app scanned. Click Check now; setup never polls by itself.</span></div>
+    <div class="r"><b>Price set, but no "Advertised and healthy"</b><span>A readiness check is failing, or no payment federation can take payments yet. The Overview lists what needs your attention.</span><span>Follow the Overview&#8217;s note; <b>Health</b> says which check fails and what to check.</span></div>
+    <div class="r"><b>Still waiting after approving</b><span>The approval has not been read yet, or it was given to a different host.</span><span>Wait a minute and click Check approval; setup never checks by itself. In PeerBadge, the app key should match the Manifold Fedimint Guardian ID on the screen.</span></div>
     <div class="r"><b>A dash instead of a number on the Overview</b><span>The host could not read that account yet (a seat still forming has no fee account).</span><span>Nothing. A dash is "unknown", not zero. It fills in once the seat is running.</span></div>
-    <div class="r"><b>Withdraw button greyed out</b><span>No payout address saved, or that federation holds nothing.</span><span>Save a Lightning address in the card at the top of Payouts, then retry.</span></div>
-    <div class="r"><b>Withdraw greyed out on a seat</b><span>Fees are still in the pool; only collected fees can be withdrawn.</span><span>Click Collect fees first. Locked deposits release at the next cycle.</span></div>
-    <div class="r"><b>App crash loops after an update with a migration error</b><span>The new build's database schema is incompatible with the data on disk (release notes flag these).</span><span>Uninstall, reinstall, and choose Recover from your phrase on the first setup screen; the host and its seats come back from the 12 words.</span></div>
-    <div class="r"><b>Ambassadors see "not enough guardians" or "unauthorized request"</b><span>Version skew between guardian hosts, the app and the network.</span><span>Update the host to the current release (see Keep it running).</span></div>
-    <div class="r os-umbrel"><b><code>[object Object]</code> error before the wizard</b><span>Frontend rendering bug on the pre setup screen.</span><span>Ignore or reload. The wizard still works.</span></div>
-    <div class="r os-startos"><b>Package won't install, or isn't offered in the registry</b><span>StartOS is on an older build (pre 0.4.0 stable).</span><span>System &#8250; Software Update to 0.4.0 stable or later, then install from the Community Registry.</span></div>
+    <div class="r"><b>Withdraw button greyed out</b><span>That balance is empty, or you chose Lightning without a saved payout address.</span><span>Save a Lightning address on Payouts, or choose ecash in the Withdraw dialog.</span></div>
+    <div class="r"><b>Guardian fees stay at 0</b><span>Members&#8217; apps hold your share until it reaches the federation&#8217;s minimum deposit; receiving and deposits pay no fee.</span><span>Nothing. It arrives as members send; nothing is lost while it waits.</span></div>
+    
+    
+    
+    <div class="r os-startos"><b>Package won't install, or isn't offered in the registry</b><span>StartOS is older than 0.4.2.</span><span>System &#8250; Software Update to 0.4.2 or later, then install from the Community Registry.</span></div>
     <div class="r os-startos"><b>Open button leads to a dead 127.0.0.1 link</b><span>You are browsing StartOS from the server itself.</span><span>Use the interface's Local address entry instead.</span></div>
     <div class="r os-minipc"><b>"Secure Boot Violation", or the stick will not boot</b><span>Secure Boot is still on.</span><span>Back into the BIOS: Security &#8250; Secure Boot &#8250; Disabled. Keep UEFI mode.</span></div>
     <div class="r os-minipc"><b>The installer lists the wrong disk, or none</b><span>An external drive is plugged in, or the internal disk is in a RAID/Optane mode.</span><span>Unplug external drives and pick the internal SSD by size. If it is missing, set the SATA mode to AHCI in the BIOS.</span></div>
@@ -855,95 +603,72 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
     <div class="r"><b>Bitcoin node at under 1 percent for a day</b><span>The percentage is weighted by transactions; early blocks have almost none.</span><span>Normal. Watch the block height climb instead, and compare it with mempool.space.</span></div>
     <div class="r"><b>Bitcoin node stopped, disk full</b><span>A full node on a disk too small to hold the chain.</span><span>Turn pruning on with a 10 GB target: both platforms reclaim the blocks themselves once the node catches up. If the disk is already full and the node will not start, fit a larger SSD as the system disk and reinstall; a guardian comes back from its 12 words.</span></div>
     <div class="r"><b>Bitcoin sync still running after two weeks</b><span>A spinning USB disk, Wi‑Fi, or a box that was powered off overnight.</span><span>Move the chain to an internal SSD, use ethernet, and set After Power Loss to Power on in the BIOS.</span></div>
-    <div class="r"><b>RPC password lost</b><span class="os-umbrel">Umbrel's Bitcoin Node app always shows it under Connect; only a reinstall changes it.</span><span class="os-startos">StartOS shows it under Properties; a lost user can be removed with Delete RPC Users and recreated.</span><span>Copy it again from the app and update your password manager.</span></div>
+    
   </div>
 </section>
 
 <!-- 10 FAQ -->
 <section class="blk" id="faq">
-  <div class="sec-head">
-    <div class="kicker">11 &#183; FAQ</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">11 &#183; FAQ</div>
     <h2>Questions people ask before they start</h2>
   </div>
   <div class="faq rv">
     <details><summary>Do I need a public IP address, a domain, or a certificate?</summary><div class="a">No, and by design you never will. Ambassadors reach your host over hole punched connections with public relays as fallback, your advertisement goes out over Nostr, and the dashboard is either behind Umbrel's login or protected by StartOS's generated password.<span class="os-startos"> Forwarding UDP 31000 to 31031 is optional and only improves direct connections.</span></div></details>
-    <details><summary>Do I need to run Bitcoin Core or Lightning?</summary><div class="a">Bitcoin Core yes (Bitcoin Knots works as well), Lightning no. A mainnet guardian validates against your own Bitcoin node on the same box, pruned or full; <a href="#bitcoin">Bitcoin node</a> covers it, and its sync is the longest step of the setup. A Lightning node is never required; payouts go to any Lightning address you already have.</div></details>
-    <details><summary>Can I choose which federations I host?</summary><div class="a">No. You set a price and a seat count; Ambassadors choose you. Every offered seat accepts automatically once a valid payment lands. If you want to stop being chosen, clear the price on the Overview.</div></details>
+    <details><summary>Do I need to run Bitcoin Core or Lightning?</summary><div class="a">Bitcoin Core yes (Bitcoin Knots works as well), Lightning no. A mainnet guardian validates against your own Bitcoin node on the same box, pruned or full; <a href="#bitcoin">Bitcoin node</a> covers it, and its sync is the longest step of the setup. A Lightning node is never required; payouts go to any Lightning address you already have, or to the Fedi app as ecash.</div></details>
+    <details><summary>Can I choose which federations I host?</summary><div class="a">No. You set a price; Ambassadors choose you. Every offered seat accepts automatically once a valid payment lands. If you want to stop being chosen, clear the price on the Seat price page.</div></details>
     <details><summary>How much will I earn?</summary><div class="a">Two things: the seat price you set, paid once per seat sold, and one share of the federation's transaction fees for as long as it runs. The dashboard suggests a seat price around the equivalent of $2 to $3. Fee income depends entirely on how much the federation's members transact, so no number is promised here.</div></details>
     <details><summary>What if I lose the 12 words?</summary><div class="a">While the box runs, nothing changes and you can reveal the phrase again from Backup. If the box dies and you do not have the words, the host and its seats cannot be recovered. Write them down before continuing past screen 2.</div></details>
     <details><summary>Can I move my guardians to a new box?</summary><div class="a">Yes: set the new box up, choose "Recover from your phrase" on screen 1, and the seats rebuild from the encrypted records the host published to the relay. Turn the old box off first. Two hosts with one identity would contradict each other.</div></details>
-    <details><summary>Can I run more than one host, or raise the seat count later?</summary><div class="a">One host per box and per phrase. The seat limit is adjustable at any time on the Seat price page (or with <code>fman-cli capacity set N</code>); it just cannot drop below the seats already active.</div></details>
-    <details><summary>Where do I get help?</summary><div class="a">For the Umbrel app, the package's issue tracker at <a href="https://github.com/fedibtc/manifold-umbrel-community-store/issues" target="_blank" rel="noopener">github.com/fedibtc/manifold-umbrel-community-store/issues</a>. For the StartOS package, <a href="https://github.com/fedibtc/manifold-fman-startos/issues" target="_blank" rel="noopener">github.com/fedibtc/manifold-fman-startos/issues</a>. For everything else, including getting Fedi verification, <a href="https://fedi.xyz" target="_blank" rel="noopener">fedi.xyz</a>.</div></details>
+    <details><summary>Can I run more than one host, or raise the seat count later?</summary><div class="a">One host per box and per phrase. You can set a lower seat limit at any time on the Seat price page; it cannot go below the seats already active, and the limit the guardian works out from memory, CPU, disk and data still applies.</div></details>
+    <details><summary>Where do I get help?</summary><div class="a">Open <b>Support</b> in the dashboard to chat with Fedi&#8217;s guardian support about your host, where your host offers the chat. Guardian support will never ask for your recovery phrase, your password or remote access to your machine. Before setup, and for getting a Trusted badge, use the <a href="https://support.fedi.xyz/hc/en-us" target="_blank" rel="noopener">Fedi Help Center</a>. Problems with the StartOS package itself go to <a href="https://github.com/Start9-Community/manifold-fedimint-guardian-startos/issues" target="_blank" rel="noopener">its issue tracker</a>.</div></details>
   </div>
 </section>
 
 <!-- 11 SOURCES -->
 <section class="blk" id="sources">
-  <div class="sec-head">
-    <div class="kicker">12 &#183; Sources</div>
+  <div class="g-sec-head">
+    <div class="g-kicker">12 &#183; Sources</div>
     <h2>Where every statement on this page comes from</h2>
-    <p class="sec-sub">Checked against these on Sep 11, 2026; the StartOS release, the Umbrel manifests and Umbrel Home on Sep 18.</p>
+    <p class="sec-sub">Checked against Manifold Fedimint Guardian 0.1.24 and the pages below on December 10, 2026. The dashboard screenshots show 0.1.24 with sample data.</p>
   </div>
   <div class="rowlist rv">
-    <div class="r"><b>Umbrel store and steps</b><a href="https://github.com/fedibtc/manifold-umbrel-community-store" target="_blank" rel="noopener">github.com/fedibtc/manifold-umbrel-community-store</a></div>
-    <div class="r"><b>Umbrel App Store listing</b><a href="https://apps.umbrel.com/app/manifold-fedimint-guardian" target="_blank" rel="noopener">apps.umbrel.com/app/manifold-fedimint-guardian</a> (v0.1.0)</div>
-    <div class="r"><b>Umbrel app manifest: Bitcoin dependency, app password, Knots</b><a href="https://github.com/fedibtc/manifold-umbrel-community-store/blob/main/manifold-fedimint-guardian/umbrel-app.yml" target="_blank" rel="noopener">manifold-fedimint-guardian/umbrel-app.yml</a> (v0.1.0, dependencies: bitcoin, deterministicPassword), <a href="https://github.com/getumbrel/umbrel-apps/blob/master/bitcoin-knots/umbrel-app.yml" target="_blank" rel="noopener">umbrel-apps &#8250; bitcoin-knots</a> (implements: bitcoin), <a href="https://umbrel.com/umbrel-home" target="_blank" rel="noopener">umbrel.com/umbrel-home</a> (16 GB RAM, 1, 2 or 4 TB SSD)</div>
-    <div class="r"><b>StartOS package and in-app instructions</b><a href="https://github.com/fedibtc/manifold-fman-startos/blob/master/instructions.md" target="_blank" rel="noopener">github.com/fedibtc/manifold-fman-startos › instructions.md</a></div>
-    <div class="r"><b>The guardian software architecture</b><a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/ARCH-fleet-manager.md" target="_blank" rel="noopener">crates/fman/specs/ARCH-fleet-manager.md</a></div>
-    <div class="r"><b>Packaging contract, RAM sizing, no public IP</b><a href="https://github.com/fedibtc/manifold/tree/master/packages/fleet-manager" target="_blank" rel="noopener">packages/fleet-manager/README.md</a>, <a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/REQ-seat-capacity-default.md" target="_blank" rel="noopener">REQ-seat-capacity-default.md</a>, <a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/REQ-no-public-ip.md" target="_blank" rel="noopener">REQ-no-public-ip.md</a></div>
-    <div class="r"><b>Setup wizard, payouts, dashboard verbs</b><a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/SPEC-admin-socket.md" target="_blank" rel="noopener">SPEC-admin-socket.md</a>, <a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/SPEC-operator-http.md" target="_blank" rel="noopener">SPEC-operator-http.md</a>, <a href="https://github.com/fedibtc/manifold/tree/master/operator-ui/apps/fleet-manager" target="_blank" rel="noopener">operator-ui/apps/fleet-manager</a></div>
-    <div class="r"><b>Fee split and guardian fees</b><a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/SPEC-guardian-fee-policy.md" target="_blank" rel="noopener">SPEC-guardian-fee-policy.md</a></div>
-    <div class="r"><b>Backup and recovery</b><a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/SPEC-nostr-backup-restore.md" target="_blank" rel="noopener">SPEC-nostr-backup-restore.md</a></div>
-    <div class="r"><b>Badge requirement</b><a href="https://github.com/fedibtc/manifold/blob/master/specs/REQ-fman-trusted-peer-badge.md" target="_blank" rel="noopener">specs/REQ-fman-trusted-peer-badge.md</a></div>
-    <div class="r"><b>What v1 ships without</b><a href="https://github.com/fedibtc/manifold/blob/master/crates/fman/specs/ARCH-fleet-manager-product-boundary.md" target="_blank" rel="noopener">ARCH-fleet-manager-product-boundary.md</a></div>
-    <div class="r"><b>Published image</b><a href="https://github.com/fedibtc/manifold/pkgs/container/manifold-fman" target="_blank" rel="noopener">ghcr.io/fedibtc/manifold-fman</a></div>
-    <div class="r"><b>umbrelOS downloads and requirements</b><a href="https://umbrel.com/downloads" target="_blank" rel="noopener">umbrel.com/downloads</a>, <a href="https://github.com/getumbrel/umbrel/wiki/Install-umbrelOS-on-x86-systems" target="_blank" rel="noopener">github.com/getumbrel/umbrel/wiki › Install umbrelOS on x86 systems</a>, <a href="https://download.umbrel.com/release/1.7.4/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS for 1.7.4</a></div>
-    <div class="r"><b>StartOS flashing</b><a href="https://docs.start9.com/latest/flashing-guides/os-x86.html" target="_blank" rel="noopener">docs.start9.com › flashing guides › x86</a></div>
-    <div class="r"><b>Umbrel Bitcoin Node app</b><a href="https://apps.umbrel.com/app/bitcoin" target="_blank" rel="noopener">apps.umbrel.com/app/bitcoin</a> (v1.4.0-patch.1, Bitcoin Core v31.1), <a href="https://github.com/getumbrel/umbrel-bitcoin" target="_blank" rel="noopener">github.com/getumbrel/umbrel-bitcoin</a> (setting names read from the source)</div>
-    <div class="r"><b>Start9 Bitcoin Core</b><a href="https://github.com/Start9Labs/bitcoin-core-startos" target="_blank" rel="noopener">github.com/Start9Labs/bitcoin-core-startos</a> (v31.1_16, Sep 6, 2026; in-app instructions on pruning, Properties and sync time), <a href="https://docs.start9.com/latest/service-guides/bitcoin/index.html" target="_blank" rel="noopener">docs.start9.com › service guides › Bitcoin</a></div>
-    <div class="r"><b>Fedimint reference bitcoind config</b><a href="https://github.com/fedimint/fedimint/blob/master/devimint/src/cfg/bitcoin.conf" target="_blank" rel="noopener">fedimint/devimint/src/cfg/bitcoin.conf</a></div>
-          </div>
+    <div class="r"><b>Umbrel App Store listing and app manifest</b><span><a href="https://apps.umbrel.com/app/manifold-fedimint-guardian" target="_blank" rel="noopener">apps.umbrel.com/app/manifold-fedimint-guardian</a>, <a href="https://github.com/getumbrel/umbrel-apps/tree/master/manifold-fedimint-guardian" target="_blank" rel="noopener">umbrel-apps &#8250; manifold-fedimint-guardian</a> (0.1.24: Bitcoin dependency, app password)</span></div>
+    <div class="r"><b>Umbrel Home and Bitcoin Knots</b><span><a href="https://umbrel.com/umbrel-home" target="_blank" rel="noopener">umbrel.com/umbrel-home</a>, <a href="https://github.com/getumbrel/umbrel-apps/blob/master/bitcoin-knots/umbrel-app.yml" target="_blank" rel="noopener">umbrel-apps &#8250; bitcoin-knots</a></span></div>
+    <div class="r"><b>StartOS package and instructions</b><span><a href="https://github.com/Start9-Community/manifold-fedimint-guardian-startos" target="_blank" rel="noopener">github.com/Start9-Community/manifold-fedimint-guardian-startos</a> (0.1.24 in the Community Registry)</span></div>
+    <div class="r"><b>The guardian software</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/ARCH-manifold-guardian.md" target="_blank" rel="noopener">ARCH-manifold-guardian.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/ARCH-manifold-guardian-product-boundary.md" target="_blank" rel="noopener">ARCH-manifold-guardian-product-boundary.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/packages/fleet-manager/README.md" target="_blank" rel="noopener">packages/fleet-manager/README.md</a></span></div>
+    <div class="r"><b>Seat capacity and no public IP</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/REQ-seat-capacity-default.md" target="_blank" rel="noopener">REQ-seat-capacity-default.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/REQ-no-public-ip.md" target="_blank" rel="noopener">REQ-no-public-ip.md</a></span></div>
+    <div class="r"><b>Setup wizard, payouts, dashboard pages</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-admin-socket.md" target="_blank" rel="noopener">SPEC-admin-socket.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-operator-http.md" target="_blank" rel="noopener">SPEC-operator-http.md</a>, <a href="https://github.com/fedibtc/manifold/tree/c113f71c1d5e63dc087545f574292cb8eefd7fae/operator-ui/apps/manifold-guardian" target="_blank" rel="noopener">operator-ui/apps/manifold-guardian</a></span></div>
+    <div class="r"><b>Fee split and guardian fees</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-guardian-fee-policy.md" target="_blank" rel="noopener">SPEC-guardian-fee-policy.md</a></span></div>
+    <div class="r"><b>Backup and recovery</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-nostr-backup-restore.md" target="_blank" rel="noopener">SPEC-nostr-backup-restore.md</a></span></div>
+    <div class="r"><b>Badge requirement</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/specs/REQ-mg-trusted-peer-badge.md" target="_blank" rel="noopener">specs/REQ-mg-trusted-peer-badge.md</a></span></div>
+    <div class="r"><b>Published image</b><span><a href="https://github.com/fedibtc/manifold/pkgs/container/manifold-fman" target="_blank" rel="noopener">ghcr.io/fedibtc/manifold-fman</a></span></div>
+    <div class="r"><b>umbrelOS downloads and requirements</b><span><a href="https://umbrel.com/downloads" target="_blank" rel="noopener">umbrel.com/downloads</a>, <a href="https://github.com/getumbrel/umbrel/wiki/Install-umbrelOS-on-x86-systems" target="_blank" rel="noopener">github.com/getumbrel/umbrel/wiki &#8250; Install umbrelOS on x86 systems</a>, <a href="https://download.umbrel.com/release/2.0.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS for 2.0.1</a></span></div>
+    <div class="r"><b>StartOS install</b><span><a href="https://docs.start9.com/start-os/installing-startos.html" target="_blank" rel="noopener">docs.start9.com &#8250; Installing StartOS</a></span></div>
+    <div class="r"><b>Umbrel Bitcoin Node app</b><span><a href="https://apps.umbrel.com/app/bitcoin" target="_blank" rel="noopener">apps.umbrel.com/app/bitcoin</a>, <a href="https://github.com/getumbrel/umbrel-bitcoin" target="_blank" rel="noopener">github.com/getumbrel/umbrel-bitcoin</a> (1.5.0-patch.2, Bitcoin Core v32.1; setting names read from the source)</span></div>
+    <div class="r"><b>Start9 Bitcoin Core</b><span><a href="https://github.com/Start9Labs/bitcoin-core-startos" target="_blank" rel="noopener">github.com/Start9Labs/bitcoin-core-startos</a>, <a href="https://docs.start9.com/bitcoin-guides/" target="_blank" rel="noopener">docs.start9.com &#8250; Bitcoin guides</a> (v32.1_9, Dec 9, 2026; instructions on pruning, RPC access and sync time)</span></div>
+    <div class="r"><b>Fedimint reference bitcoind config</b><span><a href="https://github.com/fedimint/fedimint/blob/master/devimint/src/cfg/bitcoin.conf" target="_blank" rel="noopener">fedimint/devimint/src/cfg/bitcoin.conf</a></span></div>
+  </div>
 </section>
 
-</main>
 </div>
-
-<!-- shared:footer:start -->
-<footer>
-  <div class="wrap foot-in">
-    <a class="brand" href="https://fedi.xyz" aria-label="Fedi">
-      <img class="logo" src="fedi-logo.svg" alt="Fedi" style="height:18px;">
-    </a>
-    <div class="foot-links">
-      <a href="https://fedi.xyz" target="_blank" rel="noopener">fedi.xyz</a>
-      <a href="https://github.com/fedibtc/manifold" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://fedimint.org" target="_blank" rel="noopener">Fedimint</a>
-      <a href="./#roles">How it works</a>
-    </div>
-    <div class="foot-links">
-      <a href="https://fedi.xyz/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
-      <a href="https://fedi.xyz/terms-of-use" target="_blank" rel="noopener">Terms of Use</a>
-    </div>
-    <p class="foot-note">Copyright 2026 Fedi Inc, All rights reserved.</p>
-  </div>
-</footer>
-<!-- shared:footer:end -->
-
+</div>
+</div>
 <script>
 (() => {
   // platform switch: ?os=umbrel|startos, then localStorage, default umbrel
   const root = document.documentElement;
   const btns = [...document.querySelectorAll('.seg button[data-os]')];
   // section numbers follow what is visible for the chosen path
-  const secs = [...document.querySelectorAll('main section.blk[id]')];
-  secs.forEach(sec => { const k = sec.querySelector('.kicker'); if (k && !k.dataset.title) k.dataset.title = k.textContent.replace(/^\d+\s*\u00b7\s*/, '').trim(); });
+  const secs = [...document.querySelectorAll('.guide section.blk[id]')];
+  secs.forEach(sec => { const k = sec.querySelector('.g-kicker'); if (k && !k.dataset.title) k.dataset.title = k.textContent.replace(/^\d+\s*\u00b7\s*/, '').trim(); });
   const renumber = () => {
     let n = 0;
     secs.forEach(sec => {
       if (getComputedStyle(sec).display === 'none') return;
       const num = String(n).padStart(2, '0');
-      const k = sec.querySelector('.kicker'); if (k) k.textContent = num + ' \u00b7 ' + k.dataset.title;
-      const a = document.querySelector('.toc a[href="#' + sec.id + '"] .num'); if (a) a.textContent = num;
+      const k = sec.querySelector('.g-kicker'); if (k) k.textContent = num + ' \u00b7 ' + k.dataset.title;
+      const a = document.querySelector('.g-toc a[href="#' + sec.id + '"] .num'); if (a) a.textContent = num;
       n++;
     });
   };
@@ -969,7 +694,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   // scrollspy for the table of contents
-  const links = [...document.querySelectorAll('.toc a')];
+  const links = [...document.querySelectorAll('.g-toc a')];
   const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
   const spy = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.remove('on')); byId[e.target.id]?.classList.add('on'); } });
@@ -977,54 +702,25 @@ footer{padding:56px 0 72px;border-top:1px solid var(--line);margin-top:104px;}
   document.querySelectorAll('section.blk[id]').forEach(s => spy.observe(s));
 })();
 </script>
-<script>
-/* shared:navjs:start */
-/* header dropdowns */
-(function () {
-  const items = [...document.querySelectorAll('.nav-item')];
-  const closeAll = (except) => items.forEach(it => {
-    if (it === except) return;
-    it.classList.remove('open');
-    const t = it.querySelector('.nav-trigger');
-    if (t) t.setAttribute('aria-expanded', 'false');
-  });
-  items.forEach(item => {
-    const trigger = item.querySelector('.nav-trigger');
-    if (!trigger) return;
-    trigger.addEventListener('click', e => {
-      e.stopPropagation();
-      const open = !item.classList.contains('open');
-      closeAll(item);
-      item.classList.toggle('open', open);
-      trigger.setAttribute('aria-expanded', String(open));
-    });
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('.nav-item')) closeAll(); });
-
-  /* mobile: hamburger opens the same nav, dropdowns become accordions */
-  const bar = document.querySelector('nav');
-  const burger = document.getElementById('nav-burger');
-  const closePanel = () => {
-    if (!bar) return;
-    bar.classList.remove('open');
-    if (burger) burger.setAttribute('aria-expanded', 'false');
-    closeAll();
-  };
-  if (burger && bar) {
-    burger.addEventListener('click', e => {
-      e.stopPropagation();
-      const open = !bar.classList.contains('open');
-      bar.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', String(open));
-      if (!open) closeAll();
-    });
-  }
-  document.addEventListener('click', e => { if (!e.target.closest('nav')) closePanel(); });
-  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closePanel));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); closePanel(); } });
-  window.addEventListener('resize', () => { if (window.innerWidth > 1000) closePanel(); });
-})();
-/* shared:navjs:end */
-</script>
+</main>
+<footer class="foot" id="footer"><h2 class="sr">Site links</h2><div class="wrap">
+<div class="foot-top">
+<div class="foot-brand">
+<a href="https://www.fedi.xyz/" aria-label="Fedi home"><img src="/images/fedi-mark.webp" width="1164" height="1164" alt=""></a>
+<p class="tag">Empower Humanity with Freedom Technology.</p>
+<a class="est" href="https://mempool.space/tx/425c6af7d3017241ddc311238e594cf1c14533529e11ab71a405f6dd3671b0df">Est. 745,521</a>
+</div>
+<div class="foot-cols">
+<div class="fcol"><h2>The App</h2><a href="https://www.fedi.xyz/get-the-app">Get the App</a><a href="https://www.fedi.xyz/explore-mini-apps">Mini Apps</a><a href="https://support.fedi.xyz/">Help Center</a></div>
+<div class="fcol"><h2>Communities</h2><a href="https://www.fedi.xyz/fedi-for-communities">Fedi for Communities</a><a href="https://www.fedi.xyz/create-a-community">Create a Community</a><a href="https://www.fedi.xyz/create-a-federation">Create a Federation</a><a href="https://manifold.fedi.xyz/">Manifold</a><a href="https://www.fedi.xyz/fedi-for-orgs">For Organisations</a></div>
+<div class="fcol"><h2>Stories</h2><a href="https://www.fedi.xyz/stories">All stories</a><a href="https://www.fedi.xyz/stories/africa">Africa</a><a href="https://www.fedi.xyz/stories/asia">Asia</a><a href="https://www.fedi.xyz/stories/latin-america">Latin America</a><a href="https://www.fedi.xyz/stories/north-america">North America</a></div>
+<div class="fcol"><h2>Developers</h2><a href="https://www.fedi.xyz/fedi-for-builders">Developer hub</a><a href="https://sdk.fedimint.org/">Fedimint SDK</a><a href="https://fedibtc.github.io/fedi-docs/">Developer Docs</a><a href="https://github.com/fedixyz/fedi">Source code</a><a href="https://www.fedi.xyz/llms.txt">llms.txt</a></div>
+<div class="fcol"><h2>Learn</h2><a href="https://www.fedi.xyz/blog">Blog</a><a href="https://www.fedi.xyz/glossary">Glossary</a><a href="https://fedimint.org">Fedimint</a></div>
+<div class="fcol"><h2>About</h2><a href="https://www.fedi.xyz/company">Company</a><a href="https://www.fedi.xyz/ecosystem">Ecosystem</a><a href="https://www.fedi.xyz/newsroom">Newsroom</a><a href="https://www.fedi.xyz/media">Media</a><a href="https://bitcoinerjobs.com/company/fedi">Jobs</a><a href="https://www.fedi.xyz/contact">Contact</a></div>
+<div class="fcol"><h2>Connect</h2><a href="https://x.com/fedibtc">X</a><a href="https://njump.me/npub1uq70uqgas9pyhds2zt57kr9se8rg3s68ztphjnq82ts8rzeknmeql7u0c2">Nostr</a><a href="https://t.me/fedibtc">Telegram</a><a href="https://www.linkedin.com/company/fedi">LinkedIn</a><a href="https://www.youtube.com/@fedi_xyz?sub_confirmation=1">YouTube</a><a href="https://www.instagram.com/fedi.xyz">Instagram</a></div>
+</div>
+</div>
+<div class="foot-legal"><p>© 2026 Fedi, Inc. All rights reserved</p><p><a href="https://www.fedi.xyz/privacy-policy">Privacy Policy</a><a href="https://www.fedi.xyz/terms-of-use">Terms of Use</a></p></div>
+</div></footer>
 </body>
 </html>

@@ -1,0 +1,31 @@
+/* Manifold's own blocks, on top of fedi.xyz's site.css. */
+.mf-hero .hero-in{padding-bottom:48px}
+@media (min-width:1024px){.mf-hero .hero-in{padding-bottom:72px;align-items:center}}
+.mf-hero .small a{text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--ink)}
+.mf-hero-art{display:flex;justify-content:center}
+.mf-hero-art video{width:100%;max-width:420px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:28px;background:#f4f3f1}
+.mf-warm{background:var(--warm)}
+.mf-tile-art{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#f4f3f1}
+.mf-warm .steps li{background:#fff;border:1px solid var(--line)}
+.mf-steps{margin-bottom:40px}
+.mf-steps li>div{display:grid;gap:6px}
+.mf-steps h3{font-size:18px}
+.mf-steps p{font-size:15px;line-height:1.55}
+.mf-sub{font-size:22px;margin:48px 0 20px;text-align:center}
+.mf-platforms{margin-bottom:40px}
+.mf-pc{display:block}
+.mf-platforms .tile-icon{object-fit:contain;background:#fff;border:1px solid var(--line);padding:8px}
+.mf-platforms .mf-dark{background:var(--ink);border-color:var(--ink)}
+.mf-platforms .mf-pc{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='6' width='16' height='10' rx='2'/%3E%3Cpath d='M8 19h8M12 16v3'/%3E%3C/svg%3E") center/30px no-repeat;border-color:var(--ink)}
+.mf-narrow{max-width:820px}
+.mf-narrow>h2{margin-bottom:24px}
+.mf-faq{display:grid;gap:10px}
+.mf-faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 20px}
+.mf-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:14px 0;font-weight:700;font-size:18px;color:var(--ink)}
+.mf-faq summary::-webkit-details-marker{display:none}
+.mf-faq summary::after{content:"+";font-size:24px;line-height:1;flex:none}
+.mf-faq details[open] summary::after{content:"\2212"}
+.mf-faq details p{padding-bottom:18px}
+.mf-faq a{text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--ink)}
+.cta-band .pull{text-wrap:balance}
+@media (max-width:809.98px){.mf-hero-art video{max-width:300px;aspect-ratio:4/3}.mf-tile-art{aspect-ratio:16/9}}
