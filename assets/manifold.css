@@ -29,3 +29,22 @@
 .mf-faq a{text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--ink)}
 .cta-band .pull{text-wrap:balance}
 @media (max-width:809.98px){.mf-hero-art video{max-width:300px;aspect-ratio:4/3}.mf-tile-art{aspect-ratio:16/9}}
+
+/* PeerBadge request (peerbadge-request.html): text beside the form from 1024px. */
+.mf-request{background:var(--warm);padding-block:40px 64px}
+.mf-request-in{display:grid;gap:32px;align-items:start}
+.mf-request-tx{display:grid;gap:18px;align-content:start}
+.mf-request-tx h1{margin:0}
+.mf-next{display:grid;gap:12px;margin:4px 0 0;padding:0;list-style:none;counter-reset:next}
+.mf-next li{counter-increment:next;display:grid;grid-template-columns:32px 1fr;gap:4px 12px;font-size:16px;line-height:1.5;color:var(--ink2)}
+.mf-next li::before{content:counter(next);grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+.mf-next b{color:var(--ink)}
+.mf-next a,.mf-privacy a{text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--ink)}
+.mf-privacy{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.mf-privacy p{font-size:15px;line-height:1.5;color:var(--ink2);margin:0}
+.mf-privacy b{color:var(--ink)}
+.mf-request-form{width:100%;max-width:640px;margin-inline:0}
+.mf-request-form .field small{font-weight:500;font-size:14px;color:var(--mute)}
+@media (min-width:1024px){.mf-request{padding-block:64px 96px}.mf-request-in{grid-template-columns:1fr minmax(0,560px);gap:64px}.mf-request-tx{position:sticky;top:96px}}
+.mf-request-form textarea{min-height:120px}
+.mf-request-form .optional{font-style:normal;font-weight:500;font-size:14px;color:var(--mute);margin-left:4px}
