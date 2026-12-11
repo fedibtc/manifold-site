@@ -26,14 +26,34 @@ const checkLinks = (field) => {
   );
 };
 
+// An input with data-contact-for="<select name>" takes a contact of the kind
+// that select names, as Leads Hub's PeerBadge parser takes it
+// (lib/peerbadge-form.ts): it refuses the request otherwise.
+const CONTACT_CHECKS = {
+  Email: [(v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Enter one email address, like ana@example.com."],
+  WhatsApp: [(v) => /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 7,
+    "Enter the number with its country code, digits only, like +254 712 345 678."],
+  Telegram: [(v) => /^[a-z0-9_]+$/.test(v.toLowerCase().replace(/^@/, "")
+      .replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\//, "").replace(/\/$/, "")),
+    "Enter your Telegram username, like @ana_btc."],
+};
+const checkContact = (field) => {
+  const method = field.form.elements[field.dataset.contactFor].value;
+  const value = field.value.trim();
+  const [ok, message] = CONTACT_CHECKS[method] ?? [() => true];
+  field.setCustomValidity(value && !ok(value) ? message : "");
+};
+
 document.querySelectorAll("form[data-ajax-form]").forEach((form) => {
   const links = [...form.querySelectorAll("textarea[data-urls]")];
+  const contacts = [...form.querySelectorAll("input[data-contact-for]")];
   const button = form.querySelector("button[type=submit]");
   const done = form.querySelector(".form-done");
   const error = form.querySelector(".form-error:not(.form-busy)");
   const busy = form.querySelector(".form-busy");
   const update = () => {
     links.forEach(checkLinks);
+    contacts.forEach(checkContact);
     const ready = form.checkValidity();
     button.textContent = ready ? button.dataset.labelReady : button.dataset.labelIncomplete;
     button.classList.toggle("is-ready", ready);
