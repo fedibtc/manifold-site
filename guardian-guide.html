@@ -111,12 +111,13 @@
   <a href="#install"><span class="num">04</span>Install</a>
   <a href="#setup"><span class="num">05</span>Set up the guardian</a>
   <a href="#discover"><span class="num">06</span>Get discovered</a>
-  <a href="#earn"><span class="num">07</span>Earn</a>
-  <a href="#withdraw"><span class="num">08</span>Withdraw</a>
-  <a href="#maintain"><span class="num">09</span>Keep it running</a>
-  <a href="#trouble"><span class="num">10</span>Troubleshooting</a>
-  <a href="#faq"><span class="num">11</span>FAQ</a>
-  <a href="#sources"><span class="num">12</span>Sources</a>
+  <a href="#codes"><span class="num">07</span>Guardian codes</a>
+  <a href="#earn"><span class="num">08</span>Earn</a>
+  <a href="#withdraw"><span class="num">09</span>Withdraw</a>
+  <a href="#maintain"><span class="num">10</span>Keep it running</a>
+  <a href="#trouble"><span class="num">11</span>Troubleshooting</a>
+  <a href="#faq"><span class="num">12</span>FAQ</a>
+  <a href="#sources"><span class="num">13</span>Sources</a>
 </aside>
 
 <div class="g-main">
@@ -128,7 +129,7 @@
     <h2>Four things happen, in this order</h2>
     <p class="sec-sub">Manifold Fedimint Guardian is the guardian software behind Manifold. It runs one Fedimint guardian process per seat you sell, validates against a Bitcoin Core node on the same box (on StartOS, Bitcoin Knots works as well), and handles the selling for you. It is not a Lightning wallet, and it does not replace the Bitcoin node: it needs one.</p>
   </div>
-  <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>Step zero: get your Trusted badge.</b> Ambassadors only see guardian hosts approved with a Trusted badge in PeerBadge, the verification protocol Fedi uses, and that badge is yours: during setup you approve the host from your own phone. Fedi gives you one in a 10-minute call: ask your Fedi contact or Fedi Support, and if your badge says &#8220;Basic&#8221;, ask them to upgrade it to &#8220;Trusted&#8221;. Get verified before you buy hardware or start the node; the <a href="#faq">FAQ</a> says where to ask.</div></div>
+  <div class="call info rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>Step zero: get your Trusted badge.</b> Ambassadors only see guardian hosts approved with a Trusted badge in PeerBadge, the verification protocol Fedi uses, and that badge is yours: during setup you approve the host from your own phone. Fedi gives you one in a 10-minute call: ask your Fedi contact or Fedi Support, and if your badge says &#8220;Basic&#8221;, ask them to upgrade it to &#8220;Trusted&#8221;. Get verified before you buy hardware or start the node; the <a href="#faq">FAQ</a> says where to ask. Hosting only for Ambassadors you know? You can set up without a badge and use <a href="#codes">guardian codes</a> instead.</div></div>
   <div class="flow rv">
     <div class="f"><div class="n">1</div><h3>Prepare the box, start the node</h3><p><span class="os-minipc">umbrelOS on a mini PC with a 1 TB SSD, then Bitcoin Core.</span><span class="os-umbrel-only">Your Umbrel, then its Bitcoin Node app.</span><span class="os-startos">Your Start9 server on StartOS 0.4.2 or later, then Bitcoin Core.</span> Its sync takes days, so it goes first and runs in the background.</p></div>
     <div class="f"><div class="n">2</div><h3>Install and set up the guardian</h3><p>The guardian app installs from a store and holds a handful of guardian seats. Setup is a five screen wizard in your browser.</p></div>
@@ -493,10 +494,41 @@
   <div class="call warn rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Still not advertised?</b> The Overview lists what needs your attention, and <b>Health</b> shows which readiness check is failing and what to check.</div></div>
 </section>
 
+<!-- GUARDIAN CODES -->
+<section class="blk" id="codes">
+  <div class="g-sec-head">
+    <div class="g-kicker">07 &#183; Guardian codes</div>
+    <h2>Run a guardian for people you know</h2>
+    <p class="sec-sub">A Federation Ambassador you know can add your guardian to their federation with a guardian code that you give them. A seat taken with a code is free: no seat price and no payment.</p>
+  </div>
+  <ol class="g-steps rv">
+    <li>
+      <h3>Set up the host, with or without a badge</h3>
+      <p>Follow the <a href="#setup">setup wizard</a>. A host with a Trusted badge makes guardian codes too. Without a badge, click <b>Set up without a badge</b> under &#8220;No Trusted badge?&#8221; on screen 3. The host then takes seats only through guardian codes and is not offered in Fedi-verified selection, so the last screen asks only about your monthly data, with no price. You can add a badge later on the <b>Guardian badge</b> page.</p>
+    </li>
+    <li>
+      <h3>Make a guardian code</h3>
+      <p>Open <b>Guardian codes</b> in the left menu and click <b>Create a guardian code</b>. Add a label if you like (the Ambassador sees it too), tick that you trust the Ambassador you share it with, and click <b>Create guardian code</b>. Send the code privately as text, for example in Fedi Chat, or show its QR code in person.</p>
+    </li>
+    <li>
+      <h3>Share it only with someone you trust</h3>
+      <p>Whoever uses the code chooses the other guardians, how many there are, and any later replacement of your seat. Anyone who has the code can use it. Each code adds your guardian to one federation. Until it is used you can <b>Revoke</b> it from the list; a used code can&#8217;t be revoked, and its seat stays.</p>
+    </li>
+    <li>
+      <h3>The Ambassador fills every seat with codes</h3>
+      <p>In the Fedi app the Ambassador opens the <b>Create</b> tab and taps <b>Create</b>, which opens <b>Add a guardian code</b>. They add one code per guardian, from 4 to 20 different hosts, and continue from <b>Your guardian set</b>. If their app also offers Fedi-verified guardians, they choose <b>Use guardian codes</b> first; one federation can&#8217;t mix the two. Your host needs a free seat when the code is used; the Guardian codes page warns you when it has none.</p>
+    </li>
+    <li>
+      <h3>Fees and Lightning</h3>
+      <p>Transaction fees are split by the same fixed rule as in any Manifold federation (see <a href="#earn">Earn</a>); the app shows the guardian verification fee&#8217;s share as the Fedi fee. The app offers no Liquidity Provider for a federation made from codes: for Lightning, the Ambassador attaches a gateway that someone runs and funds, by entering its address.</p>
+    </li>
+  </ol>
+</section>
+
 <!-- 05 EARN -->
 <section class="blk" id="earn">
   <div class="g-sec-head">
-    <div class="g-kicker">07 &#183; Earn</div>
+    <div class="g-kicker">08 &#183; Earn</div>
     <h2>What happens when someone buys your seat</h2>
     <p class="sec-sub">You do nothing. Ambassadors pick, pay and form the federation from the Fedi app; the host accepts, starts a guardian and reports. Here is what you will see, and where the money comes from.</p>
   </div>
@@ -528,7 +560,7 @@
 <!-- 06 WITHDRAW -->
 <section class="blk" id="withdraw">
   <div class="g-sec-head">
-    <div class="g-kicker">08 &#183; Withdraw</div>
+    <div class="g-kicker">09 &#183; Withdraw</div>
     <h2>Payouts: two kinds of revenue, two ways out</h2>
     <p class="sec-sub">Payouts is the page where money leaves the host: seat sales for each payment federation, then guardian fees for each seat. Every balance has one <b>Withdraw</b> button, where you choose Lightning or ecash. A withdrawal sends the largest amount the wallet can economically fund; there is no amount to type. The page also lists payouts in progress and your payout history.</p>
   </div>
@@ -559,7 +591,7 @@
 <!-- 07 MAINTAIN -->
 <section class="blk" id="maintain">
   <div class="band rv"><div class="glow"></div>
-    <div class="g-kicker">09 &#183; Keep it running</div>
+    <div class="g-kicker">10 &#183; Keep it running</div>
     <h2>A guardian's only job is to stay up</h2>
     <p class="sec-sub">Every running seat is one of the guardians a real federation depends on. Nothing needs daily attention, but these five things are yours to own.</p>
     <div class="grid">
@@ -579,7 +611,7 @@
 <!-- 08 TROUBLESHOOT -->
 <section class="blk" id="trouble">
   <div class="g-sec-head">
-    <div class="g-kicker">10 &#183; Troubleshooting</div>
+    <div class="g-kicker">11 &#183; Troubleshooting</div>
     <h2>When something looks wrong</h2>
     <p class="sec-sub">Most of these are waits, not failures.</p>
   </div>
@@ -610,13 +642,13 @@
 <!-- 10 FAQ -->
 <section class="blk" id="faq">
   <div class="g-sec-head">
-    <div class="g-kicker">11 &#183; FAQ</div>
+    <div class="g-kicker">12 &#183; FAQ</div>
     <h2>Questions people ask before they start</h2>
   </div>
   <div class="faq rv">
     <details><summary>Do I need a public IP address, a domain, or a certificate?</summary><div class="a">No, and by design you never will. Ambassadors reach your host over hole punched connections with public relays as fallback, your advertisement goes out over Nostr, and the dashboard is either behind Umbrel's login or protected by StartOS's generated password.<span class="os-startos"> Forwarding UDP 31000 to 31031 is optional and only improves direct connections.</span></div></details>
     <details><summary>Do I need to run Bitcoin Core or Lightning?</summary><div class="a">Bitcoin Core yes (Bitcoin Knots works as well), Lightning no. A mainnet guardian validates against your own Bitcoin node on the same box, pruned or full; <a href="#bitcoin">Bitcoin node</a> covers it, and its sync is the longest step of the setup. A Lightning node is never required; payouts go to any Lightning address you already have, or to the Fedi app as ecash.</div></details>
-    <details><summary>Can I choose which federations I host?</summary><div class="a">No. You set a price; Ambassadors choose you. Every offered seat accepts automatically once a valid payment lands. If you want to stop being chosen, clear the price on the Seat price page.</div></details>
+    <details><summary>Can I choose which federations I host?</summary><div class="a">Not for the seats you sell. You set a price; Ambassadors choose you. Every offered seat accepts automatically once a valid payment lands. If you want to stop being chosen, clear the price on the Seat price page. With <a href="#codes">guardian codes</a> you do choose: only an Ambassador you give a code to can add your guardian.</div></details>
     <details><summary>How much will I earn?</summary><div class="a">Two things: the seat price you set, paid once per seat sold, and one share of the federation's transaction fees for as long as it runs. The dashboard suggests a seat price around the equivalent of $2 to $3. Fee income depends entirely on how much the federation's members transact, so no number is promised here.</div></details>
     <details><summary>What if I lose the 12 words?</summary><div class="a">While the box runs, nothing changes and you can reveal the phrase again from Backup. If the box dies and you do not have the words, the host and its seats cannot be recovered. Write them down before continuing past screen 2.</div></details>
     <details><summary>Can I move my guardians to a new box?</summary><div class="a">Yes: set the new box up, choose "Recover from your phrase" on screen 1, and the seats rebuild from the encrypted records the host published to the relay. Turn the old box off first. Two hosts with one identity would contradict each other.</div></details>
@@ -628,7 +660,7 @@
 <!-- 11 SOURCES -->
 <section class="blk" id="sources">
   <div class="g-sec-head">
-    <div class="g-kicker">12 &#183; Sources</div>
+    <div class="g-kicker">13 &#183; Sources</div>
     <h2>Where every statement on this page comes from</h2>
     <p class="sec-sub">Checked against Manifold Fedimint Guardian 0.1.24 and the pages below on December 10, 2026. The dashboard screenshots show 0.1.24 with sample data.</p>
   </div>
@@ -640,6 +672,7 @@
     <div class="r"><b>Seat capacity and no public IP</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/REQ-seat-capacity-default.md" target="_blank" rel="noopener">REQ-seat-capacity-default.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/REQ-no-public-ip.md" target="_blank" rel="noopener">REQ-no-public-ip.md</a></span></div>
     <div class="r"><b>Setup wizard, payouts, dashboard pages</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-admin-socket.md" target="_blank" rel="noopener">SPEC-admin-socket.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-operator-http.md" target="_blank" rel="noopener">SPEC-operator-http.md</a>, <a href="https://github.com/fedibtc/manifold/tree/c113f71c1d5e63dc087545f574292cb8eefd7fae/operator-ui/apps/manifold-guardian" target="_blank" rel="noopener">operator-ui/apps/manifold-guardian</a></span></div>
     <div class="r"><b>Fee split and guardian fees</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-guardian-fee-policy.md" target="_blank" rel="noopener">SPEC-guardian-fee-policy.md</a></span></div>
+    <div class="r"><b>Guardian codes</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/specs/REQ-bring-your-own-guardians.md" target="_blank" rel="noopener">specs/REQ-bring-your-own-guardians.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-seat-grant.md" target="_blank" rel="noopener">SPEC-seat-grant.md</a>, <a href="https://github.com/fedibtc/manifold/tree/c113f71c1d5e63dc087545f574292cb8eefd7fae/operator-ui/apps/manifold-guardian/src/features/guardian-codes" target="_blank" rel="noopener">the Guardian codes page</a></span></div>
     <div class="r"><b>Backup and recovery</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-nostr-backup-restore.md" target="_blank" rel="noopener">SPEC-nostr-backup-restore.md</a></span></div>
     <div class="r"><b>Badge requirement</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/specs/REQ-mg-trusted-peer-badge.md" target="_blank" rel="noopener">specs/REQ-mg-trusted-peer-badge.md</a></span></div>
     <div class="r"><b>Published image</b><span><a href="https://github.com/fedibtc/manifold/pkgs/container/manifold-fman" target="_blank" rel="noopener">ghcr.io/fedibtc/manifold-fman</a></span></div>
