@@ -5,7 +5,7 @@
 .mf-hero-art{display:flex;justify-content:center}
 .mf-hero-art video{width:100%;max-width:420px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:28px;background:#f4f3f1}
 .mf-warm{background:var(--warm)}
-.mf-tile-art{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#f4f3f1}
+.mf-tile-art{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#f4f3f1}
 .mf-warm .steps li{background:#fff;border:1px solid var(--line)}
 .mf-steps{margin-bottom:40px}
 .mf-steps li>div{display:grid;gap:6px}
