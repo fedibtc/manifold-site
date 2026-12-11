@@ -111,12 +111,13 @@
   <a href="#install"><span class="num">04</span>Install</a>
   <a href="#setup"><span class="num">05</span>Set up the guardian</a>
   <a href="#discover"><span class="num">06</span>Get discovered</a>
-  <a href="#earn"><span class="num">07</span>Earn</a>
-  <a href="#withdraw"><span class="num">08</span>Withdraw</a>
-  <a href="#maintain"><span class="num">09</span>Keep it running</a>
-  <a href="#trouble"><span class="num">10</span>Troubleshooting</a>
-  <a href="#faq"><span class="num">11</span>FAQ</a>
-  <a href="#sources"><span class="num">12</span>Sources</a>
+  <a href="#codes"><span class="num">07</span>Guardian codes</a>
+  <a href="#earn"><span class="num">08</span>Earn</a>
+  <a href="#withdraw"><span class="num">09</span>Withdraw</a>
+  <a href="#maintain"><span class="num">10</span>Keep it running</a>
+  <a href="#trouble"><span class="num">11</span>Troubleshooting</a>
+  <a href="#faq"><span class="num">12</span>FAQ</a>
+  <a href="#sources"><span class="num">13</span>Sources</a>
 </aside>
 
 <div class="g-main">
@@ -493,10 +494,41 @@
   <div class="call warn rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Still not advertised?</b> The Overview lists what needs your attention, and <b>Health</b> shows which readiness check is failing and what to check.</div></div>
 </section>
 
+<!-- GUARDIAN CODES -->
+<section class="blk" id="codes">
+  <div class="g-sec-head">
+    <div class="g-kicker">07 &#183; Guardian codes</div>
+    <h2>Run a guardian for people you know</h2>
+    <p class="sec-sub">A Federation Ambassador you know can add your guardian to their federation with a guardian code that you give them, instead of picking from Fedi-verified guardians. A seat taken with a code is free: no seat price and no payment.</p>
+  </div>
+  <ol class="g-steps rv">
+    <li>
+      <h3>Set up the host, with or without a badge</h3>
+      <p>Follow the <a href="#setup">setup wizard</a>. A host with a Trusted badge makes guardian codes too. Without a badge, click <b>Set up without a badge</b> under &#8220;No Trusted badge?&#8221; on screen 3. The host then takes seats only through guardian codes and is not offered in Fedi-verified selection, so the last screen asks only about your monthly data, with no price. You can add a badge later on the <b>Guardian badge</b> page.</p>
+    </li>
+    <li>
+      <h3>Make a guardian code</h3>
+      <p>Open <b>Guardian codes</b> in the left menu and click <b>Create a guardian code</b>. Add a label if you like (the Ambassador sees it too), tick that you trust the Ambassador you share it with, and click <b>Create guardian code</b>. Send the code privately as text, for example in Fedi Chat, or show its QR code in person.</p>
+    </li>
+    <li>
+      <h3>Share it only with someone you trust</h3>
+      <p>Whoever uses the code chooses the other guardians, how many there are, and any later replacement of your seat. Anyone who has the code can use it. Each code adds your guardian to one federation. Until it is used you can <b>Revoke</b> it from the list; a used code can&#8217;t be revoked, and its seat stays.</p>
+    </li>
+    <li>
+      <h3>The Ambassador fills every seat with codes</h3>
+      <p>In the Fedi app the Ambassador chooses <b>Use guardian codes</b> and enters one code per guardian, from 4 to 20 different hosts. A federation is made either all from codes or all from Fedi-verified guardians, never a mix. Your host needs a free seat when the code is used; the Guardian codes page warns you when it has none.</p>
+    </li>
+    <li>
+      <h3>Fees and Lightning</h3>
+      <p>Transaction fees are split by the same fixed rule as in any Manifold federation, guardian verification fee included (see <a href="#earn">Earn</a>). The app offers no Liquidity Provider for a federation made from codes: for Lightning, the Ambassador attaches a gateway that someone runs and funds, by entering its address.</p>
+    </li>
+  </ol>
+</section>
+
 <!-- 05 EARN -->
 <section class="blk" id="earn">
   <div class="g-sec-head">
-    <div class="g-kicker">07 &#183; Earn</div>
+    <div class="g-kicker">08 &#183; Earn</div>
     <h2>What happens when someone buys your seat</h2>
     <p class="sec-sub">You do nothing. Ambassadors pick, pay and form the federation from the Fedi app; the host accepts, starts a guardian and reports. Here is what you will see, and where the money comes from.</p>
   </div>
@@ -528,7 +560,7 @@
 <!-- 06 WITHDRAW -->
 <section class="blk" id="withdraw">
   <div class="g-sec-head">
-    <div class="g-kicker">08 &#183; Withdraw</div>
+    <div class="g-kicker">09 &#183; Withdraw</div>
     <h2>Payouts: two kinds of revenue, two ways out</h2>
     <p class="sec-sub">Payouts is the page where money leaves the host: seat sales for each payment federation, then guardian fees for each seat. Every balance has one <b>Withdraw</b> button, where you choose Lightning or ecash. A withdrawal sends the largest amount the wallet can economically fund; there is no amount to type. The page also lists payouts in progress and your payout history.</p>
   </div>
@@ -559,7 +591,7 @@
 <!-- 07 MAINTAIN -->
 <section class="blk" id="maintain">
   <div class="band rv"><div class="glow"></div>
-    <div class="g-kicker">09 &#183; Keep it running</div>
+    <div class="g-kicker">10 &#183; Keep it running</div>
     <h2>A guardian's only job is to stay up</h2>
     <p class="sec-sub">Every running seat is one of the guardians a real federation depends on. Nothing needs daily attention, but these five things are yours to own.</p>
     <div class="grid">
@@ -579,7 +611,7 @@
 <!-- 08 TROUBLESHOOT -->
 <section class="blk" id="trouble">
   <div class="g-sec-head">
-    <div class="g-kicker">10 &#183; Troubleshooting</div>
+    <div class="g-kicker">11 &#183; Troubleshooting</div>
     <h2>When something looks wrong</h2>
     <p class="sec-sub">Most of these are waits, not failures.</p>
   </div>
@@ -610,7 +642,7 @@
 <!-- 10 FAQ -->
 <section class="blk" id="faq">
   <div class="g-sec-head">
-    <div class="g-kicker">11 &#183; FAQ</div>
+    <div class="g-kicker">12 &#183; FAQ</div>
     <h2>Questions people ask before they start</h2>
   </div>
   <div class="faq rv">
@@ -628,7 +660,7 @@
 <!-- 11 SOURCES -->
 <section class="blk" id="sources">
   <div class="g-sec-head">
-    <div class="g-kicker">12 &#183; Sources</div>
+    <div class="g-kicker">13 &#183; Sources</div>
     <h2>Where every statement on this page comes from</h2>
     <p class="sec-sub">Checked against Manifold Fedimint Guardian 0.1.24 and the pages below on December 10, 2026. The dashboard screenshots show 0.1.24 with sample data.</p>
   </div>
@@ -640,6 +672,7 @@
     <div class="r"><b>Seat capacity and no public IP</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/REQ-seat-capacity-default.md" target="_blank" rel="noopener">REQ-seat-capacity-default.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/REQ-no-public-ip.md" target="_blank" rel="noopener">REQ-no-public-ip.md</a></span></div>
     <div class="r"><b>Setup wizard, payouts, dashboard pages</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-admin-socket.md" target="_blank" rel="noopener">SPEC-admin-socket.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-operator-http.md" target="_blank" rel="noopener">SPEC-operator-http.md</a>, <a href="https://github.com/fedibtc/manifold/tree/c113f71c1d5e63dc087545f574292cb8eefd7fae/operator-ui/apps/manifold-guardian" target="_blank" rel="noopener">operator-ui/apps/manifold-guardian</a></span></div>
     <div class="r"><b>Fee split and guardian fees</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-guardian-fee-policy.md" target="_blank" rel="noopener">SPEC-guardian-fee-policy.md</a></span></div>
+    <div class="r"><b>Guardian codes</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/specs/REQ-bring-your-own-guardians.md" target="_blank" rel="noopener">specs/REQ-bring-your-own-guardians.md</a>, <a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-seat-grant.md" target="_blank" rel="noopener">SPEC-seat-grant.md</a>, <a href="https://github.com/fedibtc/manifold/tree/c113f71c1d5e63dc087545f574292cb8eefd7fae/operator-ui/apps/manifold-guardian/src/features/guardian-codes" target="_blank" rel="noopener">the Guardian codes page</a></span></div>
     <div class="r"><b>Backup and recovery</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/crates/mg/specs/SPEC-nostr-backup-restore.md" target="_blank" rel="noopener">SPEC-nostr-backup-restore.md</a></span></div>
     <div class="r"><b>Badge requirement</b><span><a href="https://github.com/fedibtc/manifold/blob/c113f71c1d5e63dc087545f574292cb8eefd7fae/specs/REQ-mg-trusted-peer-badge.md" target="_blank" rel="noopener">specs/REQ-mg-trusted-peer-badge.md</a></span></div>
     <div class="r"><b>Published image</b><span><a href="https://github.com/fedibtc/manifold/pkgs/container/manifold-fman" target="_blank" rel="noopener">ghcr.io/fedibtc/manifold-fman</a></span></div>
