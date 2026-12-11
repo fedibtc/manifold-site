@@ -36,6 +36,7 @@ const CONTACT_CHECKS = {
   Telegram: [(v) => /^[a-z0-9_]+$/.test(v.toLowerCase().replace(/^@/, "")
       .replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\//, "").replace(/\/$/, "")),
     "Enter your Telegram username, like @ana_btc."],
+  "Fedi username": [(v) => v.replace(/^@/, "") !== "", "Enter your Fedi username, like @ana."],
 };
 const checkContact = (field) => {
   const method = field.form.elements[field.dataset.contactFor].value;
