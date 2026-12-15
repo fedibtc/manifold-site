@@ -11,6 +11,7 @@
 .mf-steps li>div{display:grid;gap:6px}
 .mf-steps h3{font-size:18px}
 .mf-steps p{font-size:15px;line-height:1.55}
+.mf-steps a{text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--ink)}
 .mf-sub{font-size:22px;margin:48px 0 20px;text-align:center}
 .mf-platforms{margin-bottom:40px}
 .mf-pc{display:block}
